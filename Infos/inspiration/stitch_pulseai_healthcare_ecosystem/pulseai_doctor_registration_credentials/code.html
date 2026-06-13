@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doctor Registration | PulseAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -5px rgba(0, 106, 97, 0.05);
+        }
+        .step-progress-glow {
+            box-shadow: 0 0 15px rgba(0, 106, 97, 0.3);
+        }
+        .ai-pulse-border {
+            position: relative;
+        }
+        .ai-pulse-border::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(90deg, #00685f, #6bd8cb, #00685f);
+            background-size: 200% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: pulse-gradient 4s linear infinite;
+        }
+        @keyframes pulse-gradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .hover-lift {
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px -10px rgba(0, 106, 97, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#00201d",
+                      "surface-variant": "#eae1da",
+                      "inverse-on-surface": "#f9efe8",
+                      "on-surface": "#1f1b17",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "surface-tint": "#006a61",
+                      "background": "#fff8f5",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#f0e6e0",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "outline": "#6d7a77",
+                      "on-primary-container": "#f4fffc",
+                      "tertiary-fixed-dim": "#ffb2b7",
+                      "inverse-primary": "#6bd8cb",
+                      "surface": "#fff8f5",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fff8f5",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-tertiary-fixed-variant": "#92002a",
+                      "inverse-surface": "#342f2b",
+                      "primary-fixed": "#89f5e7",
+                      "outline-variant": "#bcc9c6",
+                      "surface-container-highest": "#eae1da",
+                      "secondary": "#565e74",
+                      "on-tertiary-container": "#fffbff",
+                      "tertiary": "#b90538",
+                      "primary": "#00685f",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#e2d8d2",
+                      "on-background": "#1f1b17",
+                      "on-primary-fixed-variant": "#005049",
+                      "on-surface-variant": "#3d4947",
+                      "surface-container": "#f6ece6",
+                      "primary-container": "#008378",
+                      "surface-container-low": "#fcf2eb",
+                      "on-secondary-fixed": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#dc2c4f",
+                      "tertiary-fixed": "#ffdadb",
+                      "on-secondary-container": "#5c647a",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed": "#40000d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "64px",
+                      "unit": "8px",
+                      "container-padding-desktop": "48px",
+                      "gutter": "24px",
+                      "container-padding-mobile": "20px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "caption": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl shadow-sm border-b border-white/20 dark:border-outline-variant/20 sticky top-0 z-50 flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4">
+<div class="flex items-center gap-2">
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed">PulseAI</span>
+<span class="text-primary/60 font-headline-sm text-headline-sm hidden md:inline ml-2 border-l border-outline-variant pl-4">Provider Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-primary-container/10 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a medical professional wearing a modern white clinical coat, set against a soft-focus clinical background with warm, high-key lighting. The style is clean, trustworthy, and sophisticated, reflecting a premium healthcare environment with a focus on medical excellence and human-centered care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9YKP4Iynz4YeFo9npLXy4Ej_Kiui2XXUKBsLUAYGrLPcU4CFPrbndhdVuMRM9GDmU15eXVlXOTq2bK18pXGLJEktrgzK2LfSs8U2HUtNUGlz6LVUG-gjzzy7mMRqDM0ZXEGWDTT4hPWvDKGfDDVS-0A6LqSrJs4v4OcLBSUaxy1JW3xk3ObWbjNEhv7Wp8Nk-Q7QyKC52PXZa9GsD5Psph10lzt56EoUN0aHeDjOtUYG28FJchzbkbGqVI0-J9xH_DmNHqRg8enk"/>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-12">
+<!-- Registration Progress Stepper -->
+<div class="w-full max-w-4xl mx-auto mb-section-gap">
+<div class="relative flex justify-between items-center">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 w-1/2 h-[2px] bg-primary -translate-y-1/2 z-0 transition-all duration-700"></div>
+<!-- Step 1: Complete -->
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold step-progress-glow">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">Basic Info</span>
+</div>
+<!-- Step 2: Active -->
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold ring-4 ring-primary/20">
+                        2
+                    </div>
+<span class="font-label-md text-label-md text-primary font-extrabold">Credentials</span>
+</div>
+<!-- Step 3: Pending -->
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold">
+                        3
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">Specialization</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Main Content Area: Step 2 Form -->
+<div class="lg:col-span-8 space-y-gutter">
+<section class="glass-card rounded-2xl p-8 md:p-12">
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Professional Credentials</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">To ensure clinical safety and regulatory compliance, please provide your verified medical documentation. Files must be clear and legible.</p>
+</div>
+<form class="space-y-8">
+<!-- Affiliation Search -->
+<div class="space-y-4">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Primary Affiliation</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant transition-colors group-focus-within:text-primary">local_hospital</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl transition-all font-body-md text-body-md" placeholder="Search for Hospital or Clinic..." type="text" value="General Medical Center, Austin TX"/>
+</div>
+<p class="text-caption font-caption text-on-surface-variant italic">Select the primary location where you currently practice.</p>
+</div>
+<!-- Document Upload Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Diploma Upload -->
+<div class="space-y-3">
+<label class="block font-label-md text-label-md text-on-surface-variant">Medical Diploma</label>
+<div class="border-2 border-dashed border-outline-variant hover:border-primary/50 transition-colors rounded-xl p-8 flex flex-col items-center justify-center text-center bg-surface-container-lowest group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">school</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-semibold mb-1">Upload Diploma</p>
+<p class="font-caption text-caption text-on-surface-variant">PDF, JPEG, or PNG (Max 10MB)</p>
+<input class="hidden" type="file"/>
+</div>
+</div>
+<!-- Professional ID Card -->
+<div class="space-y-3">
+<label class="block font-label-md text-label-md text-on-surface-variant">Professional ID Card</label>
+<div class="border-2 border-dashed border-outline-variant hover:border-primary/50 transition-colors rounded-xl p-8 flex flex-col items-center justify-center text-center bg-surface-container-lowest group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-semibold mb-1">Upload ID Card</p>
+<p class="font-caption text-caption text-on-surface-variant">Front &amp; back combined or separate</p>
+<input class="hidden" type="file"/>
+</div>
+</div>
+</div>
+<!-- Secondary Verification Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">Medical License Number</label>
+<input class="w-full px-4 py-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl font-body-md" placeholder="TX-12345678" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">NPI Number (Optional)</label>
+<input class="w-full px-4 py-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl font-body-md" placeholder="10-digit NPI" type="text"/>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+                                Previous Step
+                            </button>
+<button class="w-full md:w-auto bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold px-12 py-4 rounded-xl hover:shadow-lg transition-all active:scale-95 text-body-md flex items-center justify-center gap-2" type="button">
+                                Continue to Step 3
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+<!-- Sidebar Context: AI Verification Status & Info -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Verification Pulse Widget -->
+<div class="ai-pulse-border rounded-2xl glass-card p-6 overflow-hidden">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Verification Review</h3>
+<p class="font-caption text-caption text-on-surface-variant">PulseAI Real-time Validation</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">System Status: Waiting for Upload</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                            Our AI verification engine will automatically scan your documents for authenticity and metadata consistency once uploaded. Manual review by our credentials team usually takes <span class="font-bold text-primary">12-24 hours</span>.
+                        </p>
+<!-- Mock Checklist -->
+<ul class="space-y-2 pt-2">
+<li class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+                                Official Medical Seal Detection
+                            </li>
+<li class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+                                Expiry Date Validation
+                            </li>
+<li class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+                                Hospital Affiliation Match
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Trusted Badge Section -->
+<div class="glass-card rounded-2xl p-6 hover-lift border border-secondary-container/30 bg-secondary-container/5">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h4 class="font-label-md text-label-md text-on-secondary-container font-bold uppercase tracking-widest">Enterprise Security</h4>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant mb-6">
+                        Your professional data is encrypted using AES-256 standards. We comply with HIPAA and GDPR medical practitioner data protocols.
+                    </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-white text-on-secondary-fixed-variant text-[10px] font-bold uppercase rounded-full shadow-sm">HIPAA Compliant</span>
+<span class="px-3 py-1 bg-white text-on-secondary-fixed-variant text-[10px] font-bold uppercase rounded-full shadow-sm">SOC2 Type II</span>
+</div>
+</div>
+<!-- Contextual Map / Location -->
+<div class="glass-card rounded-2xl overflow-hidden shadow-xl h-48 relative">
+<img class="w-full h-full object-cover grayscale brightness-110 opacity-70" data-alt="A stylized, architectural photograph of a high-tech modern hospital wing with clean lines, large glass windows, and a minimalist landscaping garden. The lighting is early morning sun, casting soft long shadows. The color palette is dominated by whites, cool medical teals, and soft greys, emphasizing a clinical yet welcoming atmosphere." data-location="Austin, Texas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF2PaIroeZyD2CXr1vXHj4BFSHkLlBWA7wdneSklJ8MTkwq0oq_YdTZFcyjWRV8uLQlhsk0Ri3lAgH2ylAWXGPrSRf1nIq4ijAPBvE_uM7WSlX3avaPiKVhz3PJ33vVpVw5jA3OLUMXf12XYpShe1V5-Zpi1xKh9Xn1_Mbnpqk42nFCLJvyPRqKqNqrD6QwCRQ_AXMjL1ek9vSQoZMyw4nEbS8RjT_Gi1w_1ZSNEFb_FnnjBsSl6LAWLw5Uy3IU3BoYsqJxYbvct0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-highest to-transparent flex flex-col justify-end p-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md font-bold">Austin Medical District, TX</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-section-gap py-12 px-container-padding-mobile border-t border-outline-variant bg-surface-container-low text-center">
+<div class="max-w-4xl mx-auto space-y-4">
+<span class="font-display-lg-mobile text-[24px] font-bold text-primary opacity-50">PulseAI</span>
+<p class="font-caption text-caption text-on-surface-variant">© 2024 PulseAI Medical Suite. All medical credentials are subject to multi-layered verification.</p>
+<div class="flex justify-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Terms of Practice</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for the file uploads
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.parentElement.addEventListener('click', () => {
+                input.click();
+            });
+            input.addEventListener('change', function() {
+                if(this.files && this.files[0]) {
+                    const parent = this.parentElement;
+                    const icon = parent.querySelector('.material-symbols-outlined');
+                    const text = parent.querySelector('p:nth-of-type(1)');
+                    
+                    icon.innerHTML = 'check_circle';
+                    icon.classList.remove('text-primary');
+                    icon.classList.add('text-green-500');
+                    text.innerHTML = this.files[0].name;
+                    parent.classList.add('bg-green-50/50');
+                    parent.classList.add('border-green-500');
+                }
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+</body></html>

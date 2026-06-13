@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI - Analyse Médicale Approfondie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f5",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "secondary-fixed": "#dae2fd",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "inverse-surface": "#342f2b",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "inverse-primary": "#6bd8cb",
+                    "surface": "#fff8f5",
+                    "surface-container-high": "#f0e6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "background": "#fff8f5",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline": "#6d7a77",
+                    "surface-variant": "#eae1da",
+                    "inverse-on-surface": "#f9efe8",
+                    "on-surface": "#1f1b17",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-tint": "#006a61",
+                    "secondary-container": "#dae2fd",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "tertiary-container": "#dc2c4f",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-container": "#5c647a",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#40000d",
+                    "surface-container-low": "#fcf2eb",
+                    "on-secondary-fixed": "#131b2e",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#e2d8d2",
+                    "on-background": "#1f1b17",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container": "#f6ece6",
+                    "primary-container": "#008378",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-container-highest": "#eae1da",
+                    "secondary": "#565e74",
+                    "on-tertiary-container": "#fffbff",
+                    "outline-variant": "#bcc9c6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#b90538",
+                    "primary": "#00685f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "container-padding-desktop": "48px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ai-pulse-border {
+            position: relative;
+        }
+        .ai-pulse-border::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 1rem;
+            background: linear-gradient(45deg, #00685f, #6bd8cb, #00685f);
+            background-size: 200% 200%;
+            z-index: -1;
+            animation: pulse-glow 3s ease infinite;
+            opacity: 0.3;
+        }
+        @keyframes pulse-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #00685f;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 104, 95, 0.3);
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="hidden lg:flex flex-col gap-unit p-6 h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant/20 shadow-sm z-50">
+<div class="mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="psychiatry">psychiatry</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">PulseAI</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Medical Intelligence</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-md text-label-md">Patient Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="psychiatry" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+</div>
+<button class="mb-6 w-full py-3 bg-primary text-on-primary rounded-xl font-bold shadow-md hover:bg-primary-container transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+            Start New Consult
+        </button>
+<div class="border-t border-outline-variant/20 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-container-padding-desktop py-4 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm lg:pl-72">
+<div class="flex items-center gap-4">
+<div class="lg:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Analyse Médicale</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container border-none rounded-full focus:ring-2 focus:ring-primary/20 w-64 text-sm" placeholder="Rechercher..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-primary/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 cursor-pointer">
+<img alt="Medical professional profile" class="w-full h-full object-cover" data-alt="A professional medical doctor portrait in a clean, modern clinic setting. Soft natural lighting, shallow depth of field, with a professional and empathetic expression. The colors are dominated by soft whites and clinical teals, aligning with a high-end medical brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkcDfgVyCXAv_kIyHqR47krv_HxbL-lcC-RAiv-MWfkhKJZid73bVeoQ-tQv1aVQzX6XHq-xFr3JucDjsmVwtfRESmd2zQgxf6MEofZU16Nb7w7Md57rEAY5hZip3Y99H5C_368sFZLmmNV1RjedAM9FwsTL96uu6hMqFJJ4uBYoE0qeqm0ShRysQdQfG-G_tnf2zVrNTx0TvrFWXlHgKK-_s-PqPZu1sgO_AzkvdnzX45gOkuaCszJGSp4sqcFPJy_Bl3sw-8dp0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 p-container-padding-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Main Form Column -->
+<div class="flex-grow space-y-gutter">
+<!-- Header -->
+<section class="mb-8">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 inline-block">Diagnostic Assisté</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Analyse Médicale Approfondie</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Veuillez décrire vos symptômes avec précision. Notre système de RAG médical analyse vos informations en temps réel pour préparer votre consultation.</p>
+</section>
+<!-- Section 1: Symptom Description -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+                                1. Description des symptômes
+                            </h3>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary font-medium hover:bg-primary/5 transition-colors group">
+<span class="material-symbols-outlined group-active:scale-125 transition-transform" data-icon="mic">mic</span>
+                                Dictée vocale
+                            </button>
+</div>
+<textarea class="w-full h-48 p-6 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 text-body-lg placeholder:text-on-surface-variant/40 resize-none" placeholder="Décrivez ce que vous ressentez, l'ordre d'apparition des symptômes, et tout facteur déclenchant..."></textarea>
+</div>
+<!-- Section 2: Details & Sliders -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                                2. Temporalité
+                            </h3>
+<div class="space-y-6">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Durée</label>
+<select class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20">
+<option>Moins de 24 heures</option>
+<option>1 à 3 jours</option>
+<option>Une semaine</option>
+<option>Plus d'un mois</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Fréquence</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 rounded-xl border border-outline-variant/40 hover:border-primary transition-colors text-sm">Constant</button>
+<button class="p-3 rounded-xl border border-primary bg-primary/5 text-primary font-bold text-sm">Intermittent</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+                                Intensité (1-10)
+                            </h3>
+<div class="flex flex-col items-center justify-center h-full pb-8">
+<span class="text-6xl font-display-lg text-primary mb-4" id="intensity-val">5</span>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" id="intensity-slider" max="10" min="1" type="range" value="5"/>
+<div class="w-full flex justify-between mt-4 text-caption text-on-surface-variant uppercase font-bold tracking-tighter">
+<span>Léger</span>
+<span>Modéré</span>
+<span>Sévère</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: History Checklist -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="medical_information">medical_information</span>
+                            3. Antécédents Médicaux
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-primary uppercase">Maladies Chroniques</h4>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Diabète Type II</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Hypertension</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Asthme</span>
+</label>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-primary uppercase">Allergies</h4>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/20">
+<p class="text-caption text-on-surface-variant italic mb-2">Saisissez vos allergies connues :</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container text-xs rounded-lg flex items-center gap-1">Pénicilline <span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></span>
+<button class="px-2 py-1 border border-dashed border-outline text-xs rounded-lg">+ Ajouter</button>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md text-primary uppercase">Médicaments Actuels</h4>
+<input class="w-full p-3 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20" placeholder="Ex: Ventoline, 1 bouffée..." type="text"/>
+<input class="w-full p-3 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20" placeholder="Autre médicament..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 4: Vitals & Wearables -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="vitals">vitals</span>
+                                4. Signes Vitaux &amp; Biométrie
+                            </h3>
+<button class="flex items-center gap-2 px-6 py-2 bg-[#F6F6F6] text-[#000000] rounded-full font-bold text-sm shadow-sm hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="watch">watch</span>
+                                Synchroniser Apple Watch
+                            </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="p-6 bg-surface-container-high rounded-[1.5rem] flex flex-col items-center">
+<span class="material-symbols-outlined text-tertiary mb-2" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<p class="text-caption text-on-surface-variant font-bold uppercase tracking-widest">Fréquence Cardiaque</p>
+<div class="flex items-baseline gap-1 mt-2">
+<input class="w-16 bg-transparent border-none text-center text-3xl font-bold p-0 focus:ring-0" type="text" value="72"/>
+<span class="text-on-surface-variant text-sm">bpm</span>
+</div>
+</div>
+<div class="p-6 bg-surface-container-high rounded-[1.5rem] flex flex-col items-center">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="thermostat">thermostat</span>
+<p class="text-caption text-on-surface-variant font-bold uppercase tracking-widest">Température</p>
+<div class="flex items-baseline gap-1 mt-2">
+<input class="w-16 bg-transparent border-none text-center text-3xl font-bold p-0 focus:ring-0" type="text" value="36.8"/>
+<span class="text-on-surface-variant text-sm">°C</span>
+</div>
+</div>
+<div class="p-6 bg-surface-container-high rounded-[1.5rem] flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="blood_pressure">blood_pressure</span>
+<p class="text-caption text-on-surface-variant font-bold uppercase tracking-widest">Tension Artérielle</p>
+<div class="flex items-baseline gap-1 mt-2">
+<input class="w-20 bg-transparent border-none text-center text-3xl font-bold p-0 focus:ring-0" type="text" value="12/8"/>
+<span class="text-on-surface-variant text-sm">cmHg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Final CTA -->
+<div class="flex justify-center pt-8 pb-16">
+<button class="px-12 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-bold text-xl shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-4">
+                            Démarrer l'Analyse Assistée
+                            <span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</button>
+</div>
+</div>
+<!-- AI Analysis Sidebar (RAG) -->
+<aside class="w-full lg:w-96 space-y-gutter">
+<div class="sticky top-28 space-y-gutter">
+<!-- AI Real-time Status -->
+<div class="ai-pulse-border glass-panel rounded-[2rem] p-8 shadow-xl">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="neurology">neurology</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Traitement AI RAG</h4>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary rounded-full animate-ping"></div>
+<span class="text-xs text-on-surface-variant font-medium">Analyse en cours...</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="p-5 bg-primary/5 rounded-2xl border border-primary/10">
+<p class="text-caption text-primary font-bold uppercase tracking-wider mb-2">Contexte Médical Trouvé</p>
+<ul class="space-y-3">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="article">article</span>
+<a class="text-sm font-medium hover:underline text-on-surface" href="#">Dernier Bilan Sanguin (Oct 2023)</a>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="description">description</span>
+<a class="text-sm font-medium hover:underline text-on-surface" href="#">Protocole Asthme - Dr. Dupont</a>
+</li>
+</ul>
+</div>
+<div>
+<p class="text-caption text-on-surface-variant font-bold uppercase tracking-wider mb-3">Aperçu de l'Analyse AI</p>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-inner">
+<p class="text-sm leading-relaxed italic text-on-surface-variant">
+                                            "En se basant sur la description de votre essoufflement et vos antécédents d'asthme, le système identifie une possible corrélation avec la saisonnalité actuelle. Cette information est préparée pour votre médecin."
+                                        </p>
+<div class="mt-4 flex items-center gap-2 text-[10px] text-tertiary font-bold uppercase">
+<span class="material-symbols-outlined text-xs" data-icon="warning">warning</span>
+                                            Non-diagnostique
+                                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-primary p-8 rounded-[2rem] text-on-primary shadow-lg overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="font-headline-sm text-headline-sm mb-2">Besoin d'aide ?</h4>
+<p class="text-sm opacity-90 mb-6">Si vos symptômes sont graves ou s'ils s'aggravent rapidement, contactez immédiatement les urgences.</p>
+<a class="inline-flex items-center gap-2 px-6 py-3 bg-on-primary text-primary rounded-full font-bold text-sm shadow-md hover:bg-primary-fixed transition-colors" href="tel:15">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+                                    Appeler le 15
+                                </a>
+</div>
+<span class="material-symbols-outlined absolute -bottom-8 -right-8 text-on-primary opacity-10 text-[180px]" data-icon="emergency_home">emergency_home</span>
+</div>
+<!-- Aesthetic Decoration Image -->
+<div class="rounded-[2rem] overflow-hidden h-64 shadow-lg group">
+<img alt="Modern clinical laboratory" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic medical laboratory with soft ambient lighting. Clean white surfaces, high-end medical equipment with soft teal glowing accents. The mood is calm, professional, and technologically advanced, suggesting high-precision healthcare and innovation. Minimalist composition with focus on detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm9DcXtl-6X1o1Hc5bzXEqhP0AmNjxjFbNNq_wnG5ojQmfUeOr-N5029Hx1Zjpi7P77xJ7qwt-C0o8lWWlUkJfxIvsG0VAXBHRQ9n8-Ku2TVHj0FznsmU6DCj1Vs1HLjvXkwgsJsXDRdcx65IyDXnL4o1iW_eg3awI79wM5OV8V6rMPxLJ77bNvj4OGlAQGLc1e3hJEYBFREnDzw9B-pHMRli5qcZ_ps7ZZWVvWMg3AVQ6KRzsZosTQ4URIMn9Y6tbftL6RlxipwM"/>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for slider
+        const slider = document.getElementById('intensity-slider');
+        const valDisplay = document.getElementById('intensity-val');
+        
+        slider.addEventListener('input', (e) => {
+            valDisplay.textContent = e.target.value;
+            // Visual feedback - color shift
+            const intensity = e.target.value;
+            if (intensity > 7) {
+                valDisplay.classList.remove('text-primary');
+                valDisplay.classList.add('text-tertiary');
+            } else {
+                valDisplay.classList.add('text-primary');
+                valDisplay.classList.remove('text-tertiary');
+            }
+        });
+
+        // Hover effect for checklist
+        document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+            box.addEventListener('change', function() {
+                if(this.checked) {
+                    this.parentElement.classList.add('text-primary', 'font-bold');
+                } else {
+                    this.parentElement.classList.remove('text-primary', 'font-bold');
+                }
+            });
+        });
+
+        // Sticky header transparency effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

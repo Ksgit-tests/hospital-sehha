@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI | Doctor Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ai-pulse-glow {
+            position: relative;
+        }
+        .ai-pulse-glow::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, #00685f, #6bd8cb, #00685f);
+            background-size: 200% 200%;
+            z-index: -1;
+            animation: pulse-border 4s ease-in-out infinite;
+            opacity: 0.3;
+        }
+        @keyframes pulse-border {
+            0% { background-position: 0% 50%; opacity: 0.2; }
+            50% { background-position: 100% 50%; opacity: 0.5; }
+            100% { background-position: 0% 50%; opacity: 0.2; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bcc9c6;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#6bd8cb",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1f1b17",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-dim": "#e2d8d2",
+                        "on-surface-variant": "#3d4947",
+                        "on-primary-container": "#f4fffc",
+                        "on-primary-fixed-variant": "#005049",
+                        "outline": "#6d7a77",
+                        "surface": "#fff8f5",
+                        "secondary": "#565e74",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container": "#f6ece6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#fff8f5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f9efe8",
+                        "surface-container-low": "#fcf2eb",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#dc2c4f",
+                        "surface-container-highest": "#eae1da",
+                        "primary-fixed": "#89f5e7",
+                        "background": "#fff8f5",
+                        "primary": "#00685f",
+                        "outline-variant": "#bcc9c6",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1f1b17",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "surface-variant": "#eae1da",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-container-high": "#f0e6e0",
+                        "tertiary": "#b90538",
+                        "inverse-surface": "#342f2b",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-container": "#008378",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#006a61"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "container-padding-mobile": "20px",
+                        "gutter": "24px",
+                        "container-padding-desktop": "48px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen sticky left-0 w-72 hidden lg:flex flex-col bg-surface-container-low border-r border-outline-variant/10 shadow-md p-gutter">
+<div class="mb-10">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">pulse_alert</span>
+<h1 class="font-headline-sm text-headline-sm font-extrabold text-primary">PulseAI</h1>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md px-1">Intelligence Suite</p>
+</div>
+<nav class="flex-1 flex flex-col gap-unit">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Command Center
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+                    Staff Management
+                </a>
+<!-- Active Item: Patient Queue -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-semibold hover:translate-x-1 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+                    Patient Queue
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+                    Consultations
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+                    Health Summary
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="psychiatry">psychiatry</span>
+                    AI Triage
+                </a>
+</nav>
+<button class="mt-8 flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-xl font-semibold shadow-sm hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">add</span>
+                Add Doctor
+            </button>
+<div class="mt-auto pt-8 flex flex-col gap-unit">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Help Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Sign Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-h-screen max-w-[1440px] mx-auto overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-lg border-b border-outline-variant/20 shadow-sm docked full-width top-0 sticky z-50 flex justify-between items-center px-container-padding-desktop h-16 w-full">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Patient Queue</h2>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-0.5 rounded-full text-caption font-medium">8 Pending</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group hidden md:block">
+<input class="bg-surface-container-highest border-none rounded-full pl-10 pr-4 py-2 w-64 focus:ring-2 focus:ring-primary/20 transition-all text-body-md font-body-md" placeholder="Search patients..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-primary-container/10 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary-container/10 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 ml-2">
+<img alt="Doctor Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a diverse male physician in his late 40s wearing a clean white lab coat and a stethoscope. He has a friendly, trustworthy expression and is positioned against a soft-focus clinical background with warm, natural lighting that emphasizes a high-end medical professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6QCqaCXRLfKalB24Ui4m7TaTk4tVK8rCZUfr-v62m_sEUVb_Z4V4MmD-gQIzFqqUMZLHH8hX1OEWANp0BvT8C_hsPAbyugYAprH7UIlwZGw8w6EP8JsrAoc58S4uGT0OlFXI3NxG4DJAIXZmimbqvecwqpGzYU6UeR6Z0L7z7jOGwALVUCPrzLZD5XvnO0HdWE72uHCbq3ME0CeiB1lSvXVM0ZlGVyfl4Ej1ghf3NKDORq5od5-Ru9OydCur_h1q26ZQQ8ZsmvJQ"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Grid -->
+<div class="p-container-padding-desktop grid grid-cols-12 gap-gutter flex-1">
+<!-- Left Column: Patient Queue (7 Columns) -->
+<section class="col-span-12 xl:col-span-7 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Live Priority Queue</h3>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-md font-label-md hover:bg-surface-container-highest transition-colors">All</button>
+<button class="px-4 py-1.5 rounded-full bg-primary-container/20 text-primary text-label-md font-label-md border border-primary/20">Critical</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Patient Card: High Risk -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-error-container/20 flex-shrink-0">
+<img alt="Patient Sarah" class="w-full h-full object-cover" data-alt="A close-up portrait of an elderly woman with silver hair and gentle wrinkles, looking slightly tired but calm. The lighting is soft and diffused, creating a sympathetic and empathetic mood. The background is a clean, minimalist interior with warm neutral tones, fitting the human-centered healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIhUeXc3-WIlzMtJPuHUPZ1mYlUhEOdYTuHdapeDkc8wI5va7JZDeA7qoN9ioF1-eL1xmPwjFfF0rfibkDlJMM2sr5hywUJFxPGVLWslY9-c2y9kAGcvK6Pv1BS5vRHaHxtJV4BY6vyboJxjyxC8xeIozyDz8FvY47aHsdZBCcd0y9-iDdjG9Qfau_vgg93sPLwV38e8-Xc0DvCOSCvwU4P-Afa6FUOzkalrikGnJscYggMj486VPs6Z_3r9-lmExj7VVPEeyhv6M"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-headline-sm text-[20px] text-on-background">Sarah Jenkins</h4>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wider">High Risk</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md">Cough, Shortness of Breath • 68y • Female</p>
+</div>
+<div class="text-right">
+<p class="text-caption font-label-md text-on-surface-variant mb-1">Wait Time</p>
+<p class="text-headline-sm text-[20px] font-bold text-primary">12 min</p>
+</div>
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Patient Card: Medium Risk -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img alt="Patient Michael" class="w-full h-full object-cover" data-alt="A medium shot of a middle-aged man with short dark hair and a professional look, appearing slightly concerned. He is lit with soft, direct light that highlights a clean, professional medical office setting in the background. The color palette is composed of soft blues and warm whites, maintaining a calm and authoritative healthcare environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaseL9yOh58FoKzA19TX0d8QlAHYMEsNQvKrsblgpH5xtsVUG5vDAOBBRKq0nxOwOO7CRrOTyfRq9o5Qh-9Bg2ee-dF2FLdsX3G_Up0URxT-AD_9jjAOuwwEKZma0hVSSx9VnRs2CNrYHsvmjqKyb36Du4EmERmTRQgXLydbgbph_w2zEZww2l67UINU84G6vTFWAitpn9WVyA-Dep45NCyoM0tU3DvTHyNhYMqq864SMJYOGmhaTKQAMo6s7I6DmVxjy2hRUWqhA"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-headline-sm text-[20px] text-on-background">Michael Chen</h4>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">Medium Risk</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md">Post-Op Review • 42y • Male</p>
+</div>
+<div class="text-right">
+<p class="text-caption font-label-md text-on-surface-variant mb-1">Wait Time</p>
+<p class="text-headline-sm text-[20px] font-bold text-on-surface">24 min</p>
+</div>
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Patient Card: Low Risk -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img alt="Patient Elena" class="w-full h-full object-cover" data-alt="A portrait of a young woman with a pleasant, neutral expression, positioned in a brightly lit, modern medical lobby. The atmosphere is serene and clean, featuring a soft color palette of light teal and warm beige. The image captures a sense of modern, empathetic healthcare with premium lighting and airy whitespace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwmqbavGmUv0SMJh_DxxgTs3_lEcJc-nA8d6earTEZ8XxCAmitva9qdZZZG2iGitPpRQtdbEt1sHDX0TFoqbKpb_p8raBChG-5_uvx1QveTgdX2n47_QqSSlzf9Og09pfIIa5J-UPg_1QwGvxKHI7x2q-9P3nq4xPSsirPWk46P_kD-mB8I7aSvZyuuNelyYng_ZHe68YwPAFCYd6LR81NQnTSTCJoeiTQyJ4-YX-r4Y8RmADy8s_B43QXni6DsJikB4hWF3VZJKk"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-headline-sm text-[20px] text-on-background">Elena Rodriguez</h4>
+<span class="px-2 py-0.5 rounded-lg bg-surface-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Low Risk</span>
+</div>
+<p class="text-on-surface-variant text-body-md font-body-md">Routine Checkup • 29y • Female</p>
+</div>
+<div class="text-right">
+<p class="text-caption font-label-md text-on-surface-variant mb-1">Wait Time</p>
+<p class="text-headline-sm text-[20px] font-bold text-on-surface">45 min</p>
+</div>
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Clinical Summary & AI Widget (5 Columns) -->
+<aside class="col-span-12 xl:col-span-5 flex flex-col gap-6">
+<!-- AI Pulse Widget -->
+<div class="glass-panel ai-pulse-glow rounded-3xl p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] text-on-background">AI Clinical Summary</h4>
+<p class="text-caption font-label-md text-primary">Patient: Sarah Jenkins</p>
+</div>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-fixed-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-fixed-dim"></div>
+</div>
+</div>
+<div class="bg-primary/5 rounded-2xl p-5 border border-primary/10">
+<p class="text-on-primary-fixed-variant font-body-md leading-relaxed">
+                                "Sarah's O2 saturation has dropped 3% over the last 2 hours. Respiratory rate is slightly elevated at 22 bpm. AI analysis suggests potential onset of acute bronchitis. Recommendation: Prioritize immediate lung auscultation."
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-4 rounded-2xl border border-outline-variant/10">
+<p class="text-caption text-on-surface-variant mb-1">Heart Rate</p>
+<div class="flex items-end gap-2">
+<span class="text-headline-sm font-bold text-primary">88</span>
+<span class="text-caption text-on-surface-variant mb-1">bpm</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-2xl border border-outline-variant/10">
+<p class="text-caption text-on-surface-variant mb-1">O2 Sat</p>
+<div class="flex items-end gap-2">
+<span class="text-headline-sm font-bold text-tertiary">94%</span>
+<span class="text-caption text-on-surface-variant mb-1">Low</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-2xl border border-outline-variant/10">
+<p class="text-caption text-on-surface-variant mb-1">Blood Pressure</p>
+<div class="flex items-end gap-2">
+<span class="text-headline-sm font-bold text-on-background">132/84</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-2xl border border-outline-variant/10">
+<p class="text-caption text-on-surface-variant mb-1">Temp</p>
+<div class="flex items-end gap-2">
+<span class="text-headline-sm font-bold text-on-background">38.2°</span>
+<span class="text-caption text-on-surface-variant mb-1">C</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-4 rounded-2xl shadow-lg hover:shadow-primary/20 hover:-translate-y-1 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                            Start Consultation
+                        </button>
+</div>
+<!-- Vitals Trend Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 border border-outline-variant/10 shadow-sm flex-1">
+<div class="flex items-center justify-between mb-8">
+<h4 class="font-headline-sm text-[20px] text-on-background">Activity History</h4>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">lab_panel</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-on-background">Blood Work Released</p>
+<p class="text-caption text-on-surface-variant">Metabolic panel available for review</p>
+</div>
+<span class="text-caption text-on-surface-variant">09:15 AM</span>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 20px;">notification_important</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-on-background">Urgent Triage Note</p>
+<p class="text-caption text-on-surface-variant">Nurse marked Sarah J. as high priority</p>
+</div>
+<span class="text-caption text-on-surface-variant">08:42 AM</span>
+</div>
+</div>
+<!-- Mini Chart Concept -->
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<p class="text-label-md font-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Queue Flow Trend</p>
+<div class="h-32 w-full flex items-end gap-2">
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[40%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[60%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[90%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[50%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[75%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[30%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[100%] cursor-pointer relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-primary font-bold text-[10px]">NOW</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe lg:hidden bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-caption font-caption">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="text-caption font-caption">Triage</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="text-caption font-caption">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-caption font-caption">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and atmospheric effects
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('mousedown', () => {
+                elem.classList.add('scale-95');
+            });
+            elem.addEventListener('mouseup', () => {
+                elem.classList.remove('scale-95');
+            });
+            elem.addEventListener('mouseleave', () => {
+                elem.classList.remove('scale-95');
+            });
+        });
+
+        // Simple tab/filter interaction simulation
+        const filterButtons = document.querySelectorAll('.flex.gap-2 button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container/20', 'text-primary', 'border', 'border-primary/20');
+                    b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container/20', 'text-primary', 'border', 'border-primary/20');
+                btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

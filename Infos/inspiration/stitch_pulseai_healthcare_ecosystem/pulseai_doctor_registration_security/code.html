@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI | Secure Provider Access Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-variant": "#eae1da",
+                    "inverse-on-surface": "#f9efe8",
+                    "on-surface": "#1f1b17",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "background": "#fff8f5",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#f0e6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline": "#6d7a77",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "inverse-primary": "#6bd8cb",
+                    "surface": "#fff8f5",
+                    "secondary-fixed": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f5",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "inverse-surface": "#342f2b",
+                    "primary-fixed": "#89f5e7",
+                    "outline-variant": "#bcc9c6",
+                    "surface-container-highest": "#eae1da",
+                    "secondary": "#565e74",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary": "#b90538",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#e2d8d2",
+                    "on-background": "#1f1b17",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container": "#f6ece6",
+                    "primary-container": "#008378",
+                    "surface-container-low": "#fcf2eb",
+                    "on-secondary-fixed": "#131b2e",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#dc2c4f",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-container": "#5c647a",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed": "#40000d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "64px",
+                    "unit": "8px",
+                    "container-padding-desktop": "48px",
+                    "gutter": "24px",
+                    "container-padding-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -5px rgba(0, 106, 97, 0.1);
+        }
+        .pulse-glow {
+            animation: pulse-border 3s infinite ease-in-out;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(0, 131, 120, 0.2); box-shadow: 0 0 0px rgba(0, 131, 120, 0); }
+            50% { border-color: rgba(0, 131, 120, 0.6); box-shadow: 0 0 15px rgba(0, 131, 120, 0.2); }
+        }
+        .step-active {
+            background: linear-gradient(135deg, #00685f 0%, #008378 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- Top Bar Navigation (Simplified for Registration) -->
+<header class="bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm sticky top-0 z-50 flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4">
+<div class="flex items-center gap-4">
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed">PulseAI</span>
+<div class="h-6 w-[1px] bg-outline-variant mx-2 hidden md:block"></div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest hidden md:block">Secure Provider Onboarding</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-primary-container/10 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+<button class="font-label-md text-label-md text-primary font-semibold border border-primary px-4 py-2 rounded-xl hover:bg-primary/5 transition-all">
+                Save &amp; Exit
+            </button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-section-gap">
+<!-- Registration Progress Bar -->
+<div class="mb-12 max-w-2xl mx-auto">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-primary">STEP 3 OF 4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">75% COMPLETE</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+</div>
+<!-- Hero Branding Section -->
+<div class="text-center mb-16">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-4">Secure Provider Access</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">
+                Protect patient confidentiality with clinical-grade security. Establish your professional credentials and biometric access.
+            </p>
+</div>
+<!-- Bento Grid Layout for Security Setup -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Credential Card -->
+<div class="lg:col-span-8 space-y-gutter">
+<section class="glass-card rounded-3xl p-8">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">lock_person</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm">Professional Password</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Must meet hospital IT compliance standards</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1">New Password</label>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl py-4 px-5 transition-all text-on-surface" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1">Confirm Password</label>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl py-4 px-5 transition-all text-on-surface" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-caption font-caption">12+ Characters</span>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-caption font-caption">Special Symbols</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-[18px]">circle</span>
+<span class="text-caption font-caption">Case Sensitive</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-[18px]">circle</span>
+<span class="text-caption font-caption">No Dictionary Words</span>
+</div>
+</div>
+</section>
+<section class="glass-card rounded-3xl p-8 relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">fingerprint</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm">Biometric Linkage</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Enable FaceID or TouchID for rapid rounds</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 bg-surface-container-lowest/50 p-6 rounded-2xl border border-white/40">
+<div class="w-full md:w-1/3">
+<img alt="Biometric Integration" class="rounded-xl shadow-lg w-full h-40 object-cover" data-alt="A close-up shot of a modern tablet displaying a glowing biometric fingerprint scanner interface in a professional medical environment. The lighting is soft and high-key, emphasizing a clean teal and white color palette. The background features a blurred, high-end hospital clinic interior with sleek surfaces and medical technology, creating an atmosphere of advanced security and calm professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYcMgnIT7KOq431NZgFKW2ax3DWmaeaAX64hxNLaPBjORuaGM0NkYBLHIdJrCwO1sMN06Av7zMbYvBmIAC-DeQ6K8mCc27slv_p8KH85_Z6Pcz9DFDSDpPO0Yo6fKIteZOqoVIaFL0OllIliM8xEJ7OSj0iarsJX9wrMDNtpZLQ-hW2gZjuD2OD4euslO3Kx-FS5lBzr0SaEShM_eIVRe87ICDU0Cd_zclzK24chojIMSp6wZw7SbC07kgzyp12_ZojWIpNMwFEiE"/>
+</div>
+<div class="flex-1 space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                By linking your device's biometrics, you can bypass manual password entry during clinical rounds while maintaining HIPAA compliance. This setting applies only to this registered hardware.
+                            </p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4">
+<span class="material-symbols-outlined">devices</span>
+                                Manage Trusted Hardware
+                            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Side MFA & AI Security Widget -->
+<div class="lg:col-span-4 space-y-gutter">
+<section class="glass-card rounded-3xl p-8 pulse-glow border-2">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary fill-1" data-weight="fill">shield_with_heart</span>
+<h3 class="font-label-md text-label-md text-primary font-bold tracking-widest uppercase">PulseAI Intelligence</h3>
+</div>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            "Dr. Richards, I recommend enabling <strong class="text-primary">Multi-Factor Authentication</strong>. Our data shows providers with MFA enabled reduce credential-based breaches by 99.8%."
+                        </p>
+<div class="p-4 bg-primary/5 rounded-xl border border-primary/10">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Security Tip</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant">
+                                Use a physical security key (like YubiKey) for the highest level of protection in high-traffic hospital wards.
+                            </p>
+</div>
+</div>
+</section>
+<section class="glass-card rounded-3xl p-8">
+<h3 class="font-headline-sm text-headline-sm mb-6">MFA Methods</h3>
+<div class="space-y-4">
+<!-- Method 1 -->
+<div class="group cursor-pointer p-4 rounded-2xl border border-outline-variant/30 hover:border-primary hover:bg-primary/5 transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">vibration</span>
+<span class="font-label-md text-label-md font-bold">Authenticator App</span>
+</div>
+<span class="text-[10px] bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-bold">RECOMMENDED</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant">Microsoft, Google, or Authy</p>
+</div>
+<!-- Method 2 -->
+<div class="group cursor-pointer p-4 rounded-2xl border border-outline-variant/30 hover:border-primary hover:bg-primary/5 transition-all">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">sms</span>
+<span class="font-label-md text-label-md font-bold">SMS Verification</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant">Code sent to +1 (•••) •••-4421</p>
+</div>
+<!-- Method 3 -->
+<div class="group cursor-pointer p-4 rounded-2xl border border-outline-variant/30 hover:border-primary hover:bg-primary/5 transition-all">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">mail</span>
+<span class="font-label-md text-label-md font-bold">Email Backup</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant">Backup codes sent to primary email</p>
+</div>
+</div>
+</section>
+<!-- Urgency Badge / Alert -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed p-4 rounded-2xl flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<div>
+<span class="font-label-md text-label-md font-bold block mb-1">Critical Action Required</span>
+<p class="text-caption font-caption opacity-80">You must finalize these settings before accessing the Patient Records module in Step 4.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-16 flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-outline-variant/20">
+<button class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+                Back to Professional Identity
+            </button>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-10 py-4 font-label-md text-label-md font-bold rounded-2xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-all">
+                    Skip for now
+                </button>
+<button class="flex-1 md:flex-none px-10 py-4 font-label-md text-label-md font-bold rounded-2xl bg-gradient-to-r from-primary to-primary-container text-white shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all" id="next-step-btn">
+                    Complete &amp; Continue
+                </button>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        const nextBtn = document.getElementById('next-step-btn');
+        nextBtn.addEventListener('click', () => {
+            nextBtn.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Securing Vault...</span>
+                </div>
+            `;
+            setTimeout(() => {
+                alert("Security profile established. Transitioning to Step 4: Hospital Integration.");
+                nextBtn.innerHTML = "Complete & Continue";
+            }, 1500);
+        });
+
+        // Simple Input Focus Glow
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

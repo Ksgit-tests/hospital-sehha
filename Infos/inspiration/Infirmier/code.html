@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sehha AI - Dashboard Infirmier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#85d5c9",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant-1": "#f6ece6",
+                        "surface": "#fff8f5",
+                        "on-surface": "#1d1b1a",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#a1f1e5",
+                        "on-primary-container": "#93e4d8",
+                        "background": "#fff8f5",
+                        "text-secondary": "#3d4947",
+                        "primary": "#004e47",
+                        "on-error": "#ffffff",
+                        "text-primary": "#1f1b17",
+                        "tertiary-fixed": "#ffdadb",
+                        "tertiary-container": "#b90538",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1d1b1a",
+                        "surface-variant": "#e8e1de",
+                        "ai-gradient-start": "#00685f",
+                        "surface-container-low": "#f9f2ef",
+                        "ai-gradient-end": "#008378",
+                        "surface-variant-2": "#f0e6e0",
+                        "on-secondary-container": "#5a6278",
+                        "surface-white": "#ffffff",
+                        "primary-container": "#00685f",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#066a61",
+                        "secondary-container": "#d7dff9",
+                        "outline-variant": "#bec9c6",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f6efec",
+                        "border-subtle": "#eae1da",
+                        "inverse-surface": "#33302e",
+                        "on-primary-fixed-variant": "#005049",
+                        "primary-fixed-dim": "#85d5c9",
+                        "secondary": "#565e74",
+                        "secondary-fixed": "#dae2fc",
+                        "surface-container-high": "#ede7e4",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-container": "#f3ecea",
+                        "surface-container-highest": "#e8e1de",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fff8f5",
+                        "outline": "#6e7977",
+                        "tertiary": "#8e0028",
+                        "surface-dim": "#dfd9d6",
+                        "on-surface-variant": "#3e4947",
+                        "on-tertiary-container": "#ffc7ca",
+                        "on-secondary-fixed-variant": "#3e465b",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "error-red": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "margin-tablet": "32px",
+                        "margin-mobile": "20px",
+                        "gutter-tablet": "20px",
+                        "card-gap": "24px",
+                        "margin-desktop": "48px",
+                        "gutter-mobile": "16px",
+                        "gutter-desktop": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0%, 100% { background-color: rgba(185, 5, 56, 1); transform: scale(1); }
+            50% { background-color: rgba(185, 5, 56, 0.7); transform: scale(1.02); }
+        }
+        .animate-pulse-red {
+            animation: pulse-red 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-hidden">
+<!-- Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-inverse-surface shadow-md flex flex-col p-4 gap-4 z-40">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">Sehha AI</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Active Tab: Bed Capacity -->
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-3 p-3 transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">bed</span>
+<span class="font-label-md text-label-md">Bed Capacity</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant flex items-center gap-3 p-3 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+<span class="font-label-md text-label-md">Triage Queue</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant flex items-center gap-3 p-3 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-md text-label-md">Patient Monitoring</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-2 border-t border-border-subtle pt-4">
+<div class="flex items-center gap-3 px-2 mb-4">
+<img alt="Nurse Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a female nurse wearing a modern teal medical scrub, smiling warmly against a soft-focus hospital interior background. The lighting is bright and natural, reflecting a clean and professional healthcare environment with high-key white and soft blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA66LvJ5Ey5Gi6gfXXrXZdG_lUI8RTsvB6QFKfypRqI6wupkKp42u1oD-ccIldEKUylwYwBwKARrsHSHV7GdK87h65uc2lf5SoEWqMrWTPaN9c0_5Ub8Uo7RdOM9Imfs_lydq1z94gea4pd5mhklQNrDwf5ZuPaRyaxvgLk9u2nvnx7zM-3yxWqmybuY8esl7R3GNY5xuu-svIY7_V5V1uFQAcZgPcqBnoTtfOsGPNQEEpySnys5OXK8RQAfzKohzVKqaGm571hYGMn"/>
+<div>
+<p class="font-label-md text-label-md text-primary">Nurse Sarah</p>
+<p class="text-xs text-on-surface-variant">General Ward A</p>
+</div>
+</div>
+<a class="text-on-surface-variant hover:bg-surface-variant flex items-center gap-3 p-3 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant flex items-center gap-3 p-3 rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 h-screen overflow-y-auto scroll-hide pb-20">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 glass-header flex justify-between items-center px-margin-desktop py-4 shadow-sm">
+<div class="flex flex-col">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Tableau de bord - Ward A</h1>
+<p class="text-on-surface-variant text-caption">Lundi 14 Octobre, 08:45 AM</p>
+</div>
+<div class="flex items-center gap-6">
+<!-- SOS / Critical Alert Widget -->
+<div class="animate-pulse-red bg-tertiary-container text-white px-4 py-2 rounded-2xl flex items-center gap-3 shadow-lg cursor-pointer transform hover:scale-105 transition-all">
+<div class="flex items-center justify-center bg-white/20 rounded-full p-1">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="bg-white text-tertiary text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Urgence P1</span>
+<span class="font-bold text-sm">Marc V.</span>
+</div>
+<p class="text-[11px] opacity-90">Détresse respiratoire - Arrivée imminente</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant/50 transition-colors flex items-center justify-center text-on-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant/50 transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-margin-desktop flex flex-col gap-section-gap">
+<!-- Section Bed Capacity -->
+<section>
+<div class="flex items-center justify-between mb-card-gap">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">hotel</span>
+                        Capacité Lits
+                    </h2>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+                        Détails par chambre <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Service Card: Urgences -->
+<div class="bg-surface-white p-6 rounded-3xl shadow-sm border border-border-subtle hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm">Urgences</span>
+<span class="bg-error-container text-on-error-container text-xs px-2 py-1 rounded-full font-bold">Critique</span>
+</div>
+<div class="flex items-end justify-between mb-2">
+<span class="text-4xl font-bold text-primary">18<span class="text-lg text-on-surface-variant font-medium">/20</span></span>
+<span class="text-on-surface-variant text-sm mb-1">90% Occupé</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 90%;"></div>
+</div>
+</div>
+<!-- Service Card: Cardiologie -->
+<div class="bg-surface-white p-6 rounded-3xl shadow-sm border border-border-subtle hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm">Cardiologie</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-xs px-2 py-1 rounded-full font-bold">Optimal</span>
+</div>
+<div class="flex items-end justify-between mb-2">
+<span class="text-4xl font-bold text-primary">12<span class="text-lg text-on-surface-variant font-medium">/15</span></span>
+<span class="text-on-surface-variant text-sm mb-1">80% Occupé</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-500" style="width: 80%;"></div>
+</div>
+</div>
+<!-- Service Card: Réanimation -->
+<div class="bg-surface-white p-6 rounded-3xl shadow-sm border border-border-subtle hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm">Réanimation</span>
+<span class="bg-error-container text-on-error-container text-xs px-2 py-1 rounded-full font-bold">Saturé</span>
+</div>
+<div class="flex items-end justify-between mb-2">
+<span class="text-4xl font-bold text-primary">10<span class="text-lg text-on-surface-variant font-medium">/10</span></span>
+<span class="text-on-surface-variant text-sm mb-1">100% Occupé</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-error h-full transition-all duration-500" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Service Card: Chirurgie -->
+<div class="bg-surface-white p-6 rounded-3xl shadow-sm border border-border-subtle hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm">Chirurgie</span>
+<span class="bg-secondary-container text-on-secondary-container text-xs px-2 py-1 rounded-full font-bold">Disponible</span>
+</div>
+<div class="flex items-end justify-between mb-2">
+<span class="text-4xl font-bold text-primary">24<span class="text-lg text-on-surface-variant font-medium">/40</span></span>
+<span class="text-on-surface-variant text-sm mb-1">60% Occupé</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full transition-all duration-500" style="width: 60%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Triage Queue -->
+<section>
+<div class="flex items-center justify-between mb-card-gap">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">assignment_late</span>
+                        File de Triage
+                    </h2>
+<div class="flex gap-2">
+<span class="bg-white/50 border border-border-subtle px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 8 en attente
+                        </span>
+</div>
+</div>
+<div class="bg-surface-white rounded-3xl shadow-sm border border-border-subtle overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-border-subtle">
+<th class="px-6 py-4 font-bold text-primary text-sm uppercase tracking-wider">Patient</th>
+<th class="px-6 py-4 font-bold text-primary text-sm uppercase tracking-wider">Motif</th>
+<th class="px-6 py-4 font-bold text-primary text-sm uppercase tracking-wider">Temps Attente</th>
+<th class="px-6 py-4 font-bold text-primary text-sm uppercase tracking-wider">Score Suggéré (AI)</th>
+<th class="px-6 py-4 font-bold text-primary text-sm uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">JD</div>
+<div>
+<p class="font-bold text-on-surface">Jean Dupont</p>
+<p class="text-xs text-on-surface-variant">65 ans • H</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Douleur thoracique atypique</td>
+<td class="px-6 py-5">
+<span class="text-tertiary font-bold">12 min</span>
+</td>
+<td class="px-6 py-5">
+<span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold border border-orange-200">P2 - Urgent</span>
+</td>
+<td class="px-6 py-5">
+<button class="bg-primary text-white px-6 py-2 rounded-full font-label-md hover:bg-primary-container transition-all active:scale-95 shadow-sm" onclick="openTriageModal('Jean Dupont', 'P2')">Valider</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">ML</div>
+<div>
+<p class="font-bold text-on-surface">Marie Leroi</p>
+<p class="text-xs text-on-surface-variant">28 ans • F</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Fièvre élevée (39.5°)</td>
+<td class="px-6 py-5 text-on-surface-variant">25 min</td>
+<td class="px-6 py-5">
+<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold border border-yellow-200">P3 - Stable</span>
+</td>
+<td class="px-6 py-5">
+<button class="bg-primary text-white px-6 py-2 rounded-full font-label-md hover:bg-primary-container transition-all active:scale-95 shadow-sm" onclick="openTriageModal('Marie Leroi', 'P3')">Valider</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">PT</div>
+<div>
+<p class="font-bold text-on-surface">Paul Thomas</p>
+<p class="text-xs text-on-surface-variant">42 ans • H</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Traumatisme cheville</td>
+<td class="px-6 py-5 text-on-surface-variant">45 min</td>
+<td class="px-6 py-5">
+<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">P4 - Non-Urgent</span>
+</td>
+<td class="px-6 py-5">
+<button class="bg-primary text-white px-6 py-2 rounded-full font-label-md hover:bg-primary-container transition-all active:scale-95 shadow-sm" onclick="openTriageModal('Paul Thomas', 'P4')">Valider</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Dashboard Quick View -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
+<!-- AI Nurse Assistant Widget -->
+<div class="lg:col-span-2 glass-header rounded-3xl p-8 border border-white/50 shadow-xl relative overflow-hidden flex flex-col gap-4">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-ai-gradient-start flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-3xl">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Sehha AI Assistant</h3>
+<p class="text-on-surface-variant">Prêt pour l'analyse de triage ou la transcription vocale.</p>
+</div>
+</div>
+<div class="mt-4 bg-surface-white/60 p-4 rounded-2xl border border-white/80">
+<p class="text-sm italic text-on-surface-variant leading-relaxed">
+                            "Basé sur les derniers signes vitaux reçus pour Jean Dupont (Ch. 204), je suggère de réévaluer le score de triage à P1 d'ici 15 minutes si la fréquence cardiaque dépasse 110 bpm."
+                        </p>
+</div>
+<div class="flex gap-4 mt-2">
+<button class="flex-1 flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-xl font-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">mic</span> Dictée Médicale
+                        </button>
+<button class="flex-1 flex items-center justify-center gap-2 border border-primary text-primary py-3 rounded-xl font-label-md hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined">analytics</span> Rapports AI
+                        </button>
+</div>
+</div>
+<!-- Next Shift Prep Card -->
+<div class="bg-surface-white p-8 rounded-3xl border border-border-subtle shadow-sm flex flex-col gap-6">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">schedule</span> Relève Prochaine
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<img alt="Doctor Profile" class="w-12 h-12 rounded-xl object-cover" data-alt="A portrait of a male doctor in his late 30s with short hair, wearing a white clinical coat and a stethoscope around his neck. He is positioned in a modern medical office with soft, warm ambient lighting. The background features blurred medical equipment and wooden accents, creating a calm, trustworthy atmosphere with corporate modern tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL1lsU_EX1J2dnmNDA8LLPHFS76I5Qkv7xIb4p22Fk7krV-TBpn29ktWAk8ERbS8KIb18kt0aleNZBe9cAQAaunpgF4xm3q0jvcdPy6GH8S6pg9_bvfqzkxcMMizCVjfydPRMyQXYfRxdagntnz4abEb_5bCVDDM6EcUtrTCiHDj7EPQAwpONYn9fzzlconDtH8Xqs7M2uF87jgIEkqCjx3V7_3Z2yUgUrgF-QS_JRv30cQIe4X64wlm39unnR9HY1quYXCdt7NSdc"/>
+<div>
+<p class="text-sm font-bold">Dr. Antoine Moreau</p>
+<p class="text-xs text-on-surface-variant">Prévu à 09:00 AM</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<p class="text-xs font-bold text-secondary mb-1">NOTES DE PASSAGE</p>
+<p class="text-sm text-on-surface">3 patients à transférer en Chirurgie. Vérifier stock oxygène poste 2.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Triage Validation Modal (Simulated) -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm items-center justify-center hidden" id="triageModal">
+<div class="bg-surface rounded-3xl shadow-2xl w-full max-w-md p-8 animate-in fade-in zoom-in duration-300">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-primary">Validation Triage</h3>
+<button class="text-on-surface-variant hover:text-primary" onclick="closeTriageModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="text-on-surface mb-6">Confirmer le score de triage pour <strong id="modalPatientName">Jean Dupont</strong> :</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<button class="p-4 rounded-2xl border-2 border-border-subtle hover:border-tertiary-container flex flex-col items-center gap-2 group transition-all" onclick="selectScore(this)">
+<span class="w-4 h-4 rounded-full bg-error"></span>
+<span class="font-bold text-sm">P1 - Vital</span>
+</button>
+<button class="p-4 rounded-2xl border-2 border-primary-container bg-primary-container/10 flex flex-col items-center gap-2 transition-all" onclick="selectScore(this)">
+<span class="w-4 h-4 rounded-full bg-orange-500"></span>
+<span class="font-bold text-sm">P2 - Urgent</span>
+</button>
+<button class="p-4 rounded-2xl border-2 border-border-subtle hover:border-yellow-500 flex flex-col items-center gap-2 transition-all" onclick="selectScore(this)">
+<span class="w-4 h-4 rounded-full bg-yellow-500"></span>
+<span class="font-bold text-sm">P3 - Stable</span>
+</button>
+<button class="p-4 rounded-2xl border-2 border-border-subtle hover:border-green-500 flex flex-col items-center gap-2 transition-all" onclick="selectScore(this)">
+<span class="w-4 h-4 rounded-full bg-green-500"></span>
+<span class="font-bold text-sm">P4 - Mineur</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-white py-4 rounded-2xl font-bold hover:bg-primary-container transition-colors shadow-lg" onclick="closeTriageModal()">Confirmer le Score</button>
+<button class="w-full py-2 text-on-surface-variant hover:text-primary transition-colors text-sm" onclick="closeTriageModal()">Annuler et réévaluer</button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform">add</span>
+<span class="absolute right-20 bg-primary text-white px-4 py-2 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Nouvelle Entrée</span>
+</button>
+<script>
+        function openTriageModal(name, score) {
+            document.getElementById('modalPatientName').textContent = name;
+            document.getElementById('triageModal').style.display = 'flex';
+        }
+
+        function closeTriageModal() {
+            document.getElementById('triageModal').style.display = 'none';
+        }
+
+        function selectScore(btn) {
+            // Reset others
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('border-primary-container', 'bg-primary-container/10');
+                b.classList.add('border-border-subtle');
+            });
+            // Highlight selected
+            btn.classList.remove('border-border-subtle');
+            btn.classList.add('border-primary-container', 'bg-primary-container/10');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('triageModal');
+            if (event.target == modal) {
+                closeTriageModal();
+            }
+        }
+    </script>
+</body></html>

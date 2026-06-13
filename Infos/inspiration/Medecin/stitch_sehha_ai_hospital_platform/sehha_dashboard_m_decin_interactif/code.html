@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sehha AI - Doctor Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .animate-pulse-coral {
+            animation: pulse-coral 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-coral {
+            0%, 100% { background-color: rgba(185, 5, 56, 0.05); border-color: rgba(185, 5, 56, 0.3); }
+            50% { background-color: rgba(185, 5, 56, 0.15); border-color: rgba(185, 5, 56, 0.6); }
+        }
+        .waveform-bar {
+            animation: waveform 1.2s ease-in-out infinite;
+        }
+        @keyframes waveform {
+            0%, 100% { height: 8px; }
+            50% { height: 24px; }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .recording .waveform-bar {
+            animation-duration: 0.4s !important;
+            background-color: #ba1a1a !important;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#8e0028",
+                        "on-background": "#1d1b1a",
+                        "background": "#fff8f5",
+                        "outline-variant": "#bec9c6",
+                        "on-surface-variant": "#3e4947",
+                        "text-primary": "#1f1b17",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#e8e1de",
+                        "on-secondary-fixed-variant": "#3e465b",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#920029",
+                        "surface-container": "#f3ecea",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-primary-container": "#93e4d8",
+                        "surface-dim": "#dfd9d6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant-1": "#f6ece6",
+                        "outline": "#6e7977",
+                        "text-secondary": "#3d4947",
+                        "ai-gradient-end": "#008378",
+                        "inverse-primary": "#85d5c9",
+                        "inverse-on-surface": "#f6efec",
+                        "on-primary": "#ffffff",
+                        "ai-gradient-start": "#00685f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e8e1de",
+                        "surface-white": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "primary": "#004e47",
+                        "on-surface": "#1d1b1a",
+                        "border-subtle": "#eae1da",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-variant-2": "#f0e6e0",
+                        "error-container": "#ffdad6",
+                        "surface": "#fff8f5",
+                        "primary-fixed-dim": "#85d5c9",
+                        "surface-tint": "#066a61",
+                        "surface-container-high": "#ede7e4",
+                        "secondary-container": "#d7dff9",
+                        "primary-container": "#00685f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdadb",
+                        "tertiary-container": "#b90538",
+                        "secondary-fixed": "#dae2fc",
+                        "primary-fixed": "#a1f1e5",
+                        "secondary": "#565e74",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#33302e",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f9f2ef",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#fff8f5",
+                        "on-primary-fixed": "#00201d",
+                        "on-secondary-container": "#5a6278",
+                        "error-red": "#ba1a1a",
+                        "on-tertiary-container": "#ffc7ca"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "gutter-tablet": "20px",
+                        "margin-tablet": "32px",
+                        "gutter-desktop": "24px",
+                        "card-gap": "24px",
+                        "margin-mobile": "20px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-64 flex-col bg-surface-container-low border-r border-outline-variant/30 p-6 gap-4 z-50">
+<div class="mb-8">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Sehha AI</h1>
+</div>
+<div class="flex items-center gap-3 mb-8 p-2 rounded-2xl bg-surface-container">
+<img alt="Dr. Sehha" class="w-12 h-12 rounded-full object-cover border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQLSnoUe6J05zkYxCzbJrL62FEeXNzNyA7YUIDohU0VALF3nk12PMaTtu8kY3VRUaI_03CQG26T7L4yPB-YYwTPitdPwPS3_8S1gLghsX0LCw8IgV38n8UdWZQ0cDF8_xDTSAOeBnj9dczchi4_wh0txpBCl_c8b-M7cXqhlRoEO0LPvjdJnP0pFLLxoM0AZG4nnmbsioHotRUaOkT_jWzMf0J_xwLDW16MeB_Ylc6k3QSKfkXu4hFT2b06DsfrFfv_3gdiJ64wXQg"/>
+<div>
+<p class="text-label-md font-bold text-on-surface">Dr. Sehha</p>
+<p class="text-caption text-on-surface-variant">Oncology Specialist</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2" id="sidebar-nav">
+<a class="nav-link flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-xl transition-all duration-200" data-section="dashboard" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md">Dashboard</span>
+</a>
+<a class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all duration-200" data-section="queue" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-md">Queue</span>
+</a>
+<a class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all duration-200" data-section="agenda" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-label-md">Agenda</span>
+</a>
+<a class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all duration-200" data-section="dme" href="#">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+<span class="text-label-md">DME</span>
+</a>
+<a class="nav-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all duration-200" data-section="settings" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full flex items-center justify-center gap-2 bg-tertiary-container text-on-tertiary-container py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all shadow-sm" onclick="triggerSOS()">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+                SOS Emergency
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col h-screen overflow-y-auto" id="main-content">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-20 z-40 bg-white/70 backdrop-blur-md flex justify-between items-center px-gutter-desktop shadow-sm">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 text-label-md" placeholder="Rechercher un patient, un dossier..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<button class="relative p-2 rounded-full hover:bg-surface-container transition-colors active:scale-90" id="notification-btn">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<!-- Notification Dropdown -->
+<div class="hidden absolute right-0 mt-2 w-80 bg-surface-white rounded-2xl shadow-xl border border-outline-variant/30 z-50 overflow-hidden" id="notification-dropdown">
+<div class="p-4 border-b border-outline-variant/10 font-bold text-on-surface">Notifications Récentes</div>
+<div class="max-h-64 overflow-y-auto">
+<div class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-outline-variant/10">
+<p class="text-label-md font-bold text-primary">Nouveau Score P1</p>
+<p class="text-caption text-on-surface-variant">Jean Dupont vient d'arriver (Douleurs thoraciques)</p>
+</div>
+<div class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-outline-variant/10">
+<p class="text-label-md font-bold text-on-surface">Rappel Agenda</p>
+<p class="text-caption text-on-surface-variant">Consultation Video avec Léa Durand à 14:30</p>
+</div>
+</div>
+<div class="p-3 text-center text-caption text-primary font-bold hover:bg-surface-container-low transition-colors cursor-pointer">Tout marquer comme lu</div>
+</div>
+</div>
+<div class="flex items-center gap-2 cursor-pointer hover:bg-surface-container p-1 pr-3 rounded-full transition-colors active:scale-95">
+<img alt="Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATRtzRO_PFpKoZMreeLZ_crfb3PFkwOimE19_M2OmSDKUD0TNSVOaBUr1Dcdbsc4FLxNWcAhxGE05obdgXUQUSk_zAgUZz_1gAE_xGsffI2q7DY78g81B6oYtwtYuMSxj7W9zzR7iuUE9ezwZG1lISuEBgpPPO_yV7DohXSrU6Hy80GxPb5V56RM_gIumKgxlMMmaQplOW1ckngeX2LLSJdwxWbjP2bPzDfADu6i2pV-8bbP141Fyz6xHUx52o0EqBKdzoTaPy312v"/>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Section -->
+<div class="mt-20 p-gutter-desktop grid grid-cols-12 gap-card-gap" id="section-dashboard">
+<!-- KPI Section -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<div class="fade-in bg-surface-white p-6 rounded-3xl shadow-sm border border-outline-variant/10 flex items-center justify-between hover:shadow-md transition-all active:scale-[0.98] cursor-default" style="animation-delay: 0.1s">
+<div>
+<p class="text-caption text-on-surface-variant font-medium uppercase tracking-wider">RDV du jour</p>
+<h3 class="text-headline-md font-headline-md text-on-surface mt-1">12</h3>
+</div>
+<div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+</div>
+</div>
+<div class="fade-in bg-surface-white p-6 rounded-3xl shadow-sm border border-outline-variant/10 flex items-center justify-between hover:shadow-md transition-all active:scale-[0.98] cursor-default" style="animation-delay: 0.2s">
+<div>
+<p class="text-caption text-on-surface-variant font-medium uppercase tracking-wider">Patients en attente</p>
+<h3 class="text-headline-md font-headline-md text-on-surface mt-1">8</h3>
+</div>
+<div class="w-12 h-12 bg-secondary-container/30 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+</div>
+<div class="fade-in bg-tertiary/5 p-6 rounded-3xl shadow-sm border border-tertiary/20 flex items-center justify-between hover:shadow-md transition-all active:scale-[0.98] cursor-default" style="animation-delay: 0.3s">
+<div>
+<p class="text-caption text-tertiary font-bold uppercase tracking-wider">Urgences actives</p>
+<h3 class="text-headline-md font-headline-md text-tertiary mt-1">3</h3>
+</div>
+<div class="w-12 h-12 bg-tertiary/10 rounded-2xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+</div>
+<!-- Main Table Section -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-card-gap">
+<div class="fade-in bg-surface-white rounded-3xl shadow-sm border border-outline-variant/10 overflow-hidden" style="animation-delay: 0.4s">
+<div class="p-6 flex justify-between items-center border-b border-outline-variant/10">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Queue en temps réel</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-caption font-bold text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Filtres</span>
+<span class="px-3 py-1 bg-primary/10 rounded-full text-caption font-bold text-primary cursor-pointer hover:bg-primary/20 transition-colors">Auto-refresh</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-label-md">
+<tr>
+<th class="px-6 py-4 font-semibold">Patient Name</th>
+<th class="px-6 py-4 font-semibold">Score</th>
+<th class="px-6 py-4 font-semibold">Reason</th>
+<th class="px-6 py-4 font-semibold">Wait Time</th>
+<th class="px-6 py-4 font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- P1 Row (Flashing) -->
+<tr class="animate-pulse-coral border-l-4 border-tertiary group hover:bg-surface-container/20 transition-all cursor-default">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary font-bold text-caption transition-transform group-hover:scale-110">JD</div>
+<span class="font-bold text-on-surface">Jean Dupont</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-error text-on-error text-caption font-bold">P1</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-body-md">Douleurs thoraciques aiguës</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1 text-tertiary font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                            04 min
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl text-label-md font-bold hover:shadow-lg active:scale-95 transition-all" onclick="window.location.href='#'">Voir DME</button>
+</td>
+</tr>
+<!-- P2 Row -->
+<tr class="hover:bg-surface-container-low transition-all group cursor-default">
+<td class="px-6 py-5 border-l-4 border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-caption transition-transform group-hover:scale-110">ML</div>
+<span class="font-bold text-on-surface">Marie Lefebvre</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-orange-500 text-white text-caption font-bold">P2</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-body-md">Fièvre persistante (39.5°)</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                            15 min
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-xl text-label-md font-bold hover:bg-outline-variant active:scale-95 transition-all" onclick="window.location.href='#'">Voir DME</button>
+</td>
+</tr>
+<!-- P3 Row -->
+<tr class="hover:bg-surface-container-low transition-all group cursor-default">
+<td class="px-6 py-5 border-l-4 border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-700 font-bold text-caption transition-transform group-hover:scale-110">PB</div>
+<span class="font-bold text-on-surface">Pierre Bertrand</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-yellow-400 text-white text-caption font-bold">P3</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-body-md">Renouvellement ordonnance</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                            45 min
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-xl text-label-md font-bold hover:bg-outline-variant active:scale-95 transition-all" onclick="window.location.href='#'">Voir DME</button>
+</td>
+</tr>
+<!-- P4 Row -->
+<tr class="hover:bg-surface-container-low transition-all group cursor-default">
+<td class="px-6 py-5 border-l-4 border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-caption transition-transform group-hover:scale-110">SR</div>
+<span class="font-bold text-on-surface">Sophie Robert</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-green-500 text-white text-caption font-bold">P4</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-body-md">Contrôle post-opératoire</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                            58 min
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-xl text-label-md font-bold hover:bg-outline-variant active:scale-95 transition-all" onclick="window.location.href='#'">Voir DME</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Panel -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-card-gap">
+<!-- AI Voice Assistant Widget (Glassmorphism) -->
+<div class="fade-in bg-white/40 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-lg relative overflow-hidden group" style="animation-delay: 0.5s">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-sm text-on-surface text-lg">Sehha Assistant</h3>
+</div>
+<div class="bg-surface-white/60 rounded-2xl p-4 mb-6 border border-white/80">
+<p class="text-label-md text-on-surface-variant mb-4 italic transition-opacity" id="ai-status">"Analyse du dossier de M. Dupont en cours... Souhaitez-vous que je prépare l'ordonnance type pour un syndrome coronaire ?"</p>
+<!-- Waveform Animation -->
+<div class="flex items-end justify-center gap-1 h-10 mb-2" id="waveform-container">
+<div class="waveform-bar w-1 bg-primary rounded-full" style="animation-delay: 0.1s"></div>
+<div class="waveform-bar w-1 bg-primary/80 rounded-full" style="animation-delay: 0.3s"></div>
+<div class="waveform-bar w-1 bg-primary/60 rounded-full" style="animation-delay: 0.2s"></div>
+<div class="waveform-bar w-1 bg-primary/40 rounded-full" style="animation-delay: 0.5s"></div>
+<div class="waveform-bar w-1 bg-primary/70 rounded-full" style="animation-delay: 0.4s"></div>
+<div class="waveform-bar w-1 bg-primary rounded-full" style="animation-delay: 0.1s"></div>
+<div class="waveform-bar w-1 bg-primary/90 rounded-full" style="animation-delay: 0.6s"></div>
+<div class="waveform-bar w-1 bg-primary/50 rounded-full" style="animation-delay: 0.2s"></div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 rounded-xl bg-primary text-white font-bold flex items-center justify-center gap-2 shadow-md hover:scale-[1.02] active:scale-95 transition-all animate-pulse-coral" id="mic-btn">
+<span class="material-symbols-outlined text-sm" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+                            Parler
+                        </button>
+<button class="px-4 py-3 rounded-xl bg-surface-white/80 text-on-surface border border-outline-variant/30 hover:bg-white active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+</div>
+<!-- Mini Agenda -->
+<div class="fade-in bg-surface-white p-6 rounded-3xl shadow-sm border border-outline-variant/10" style="animation-delay: 0.6s">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-on-surface text-lg">Agenda - Aujourd'hui</h3>
+<button class="text-primary font-bold text-caption hover:underline transition-all">Voir tout</button>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-3 rounded-2xl hover:bg-surface-container-low transition-all group cursor-pointer border border-transparent hover:border-outline-variant/20 active:scale-[0.98]">
+<div class="text-center min-w-[50px]">
+<p class="text-label-md font-black text-on-surface">14:30</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">PM</p>
+</div>
+<div class="flex-1">
+<p class="text-label-md font-bold text-on-surface group-hover:text-primary transition-colors">Consultation Video</p>
+<p class="text-caption text-on-surface-variant">Léa Durand - Suivi</p>
+</div>
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-2xl bg-surface-variant-1 border border-outline-variant/10 hover:shadow-sm transition-all cursor-pointer active:scale-[0.98]">
+<div class="text-center min-w-[50px]">
+<p class="text-label-md font-black text-on-surface">15:15</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">PM</p>
+</div>
+<div class="flex-1">
+<p class="text-label-md font-bold text-on-surface">Examen Clinique</p>
+<p class="text-caption text-on-surface-variant">Marc Ouellet - Nouveau</p>
+</div>
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-2xl hover:bg-surface-container-low transition-all group cursor-pointer active:scale-[0.98]">
+<div class="text-center min-w-[50px]">
+<p class="text-label-md font-black text-on-surface">16:00</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">PM</p>
+</div>
+<div class="flex-1">
+<p class="text-label-md font-bold text-on-surface group-hover:text-primary transition-colors">Réunion Staff</p>
+<p class="text-caption text-on-surface-variant">Bloc Opératoire B</p>
+</div>
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-dashed border-outline-variant/50 rounded-2xl text-on-surface-variant font-bold text-label-md hover:bg-surface-container hover:border-primary/50 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Ajouter un créneau
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay / Emergency Simulated View -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-6" id="sos-modal">
+<div class="bg-surface-white w-full max-w-md rounded-3xl p-8 text-center shadow-2xl scale-95 transition-transform duration-300" id="sos-content">
+<div class="w-20 h-20 bg-error-container rounded-full flex items-center justify-center text-error mx-auto mb-6 animate-pulse">
+<span class="material-symbols-outlined text-4xl" data-icon="emergency_share">emergency_share</span>
+</div>
+<h2 class="text-headline-sm font-bold text-on-surface mb-2">Alerte Emergency activée</h2>
+<p class="text-body-md text-on-surface-variant mb-8">L'équipe de garde et le service de cardiologie ont été notifiés de votre position et du dossier actif.</p>
+<button class="w-full py-4 bg-tertiary text-on-tertiary font-bold rounded-2xl hover:brightness-110 active:scale-95 transition-all" onclick="closeSOS()">Terminer l'alerte</button>
+</div>
+</div>
+<script>
+        // Sidebar Navigation Logic
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    l.classList.add('text-on-surface-variant');
+                });
+                link.classList.remove('text-on-surface-variant');
+                link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                
+                // Simple feedback toast for non-active screens
+                const section = link.getAttribute('data-section');
+                if(section !== 'dashboard') {
+                    console.log(`Switching to ${section}...`);
+                    // In a real prototype, we'd swap out the main content here.
+                }
+            });
+        });
+
+        // Notifications Toggle
+        const notifBtn = document.getElementById('notification-btn');
+        const notifDropdown = document.getElementById('notification-dropdown');
+        notifBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            notifDropdown.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => notifDropdown.classList.add('hidden'));
+
+        // AI Mic Interaction
+        const micBtn = document.getElementById('mic-btn');
+        const waveform = document.getElementById('waveform-container');
+        const aiStatus = document.getElementById('ai-status');
+        let isRecording = false;
+
+        micBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            if(isRecording) {
+                waveform.classList.add('recording');
+                micBtn.innerHTML = '<span class="material-symbols-outlined text-sm" data-icon="stop" style="font-variation-settings: \'FILL\' 1;">stop</span> Arrêter';
+                micBtn.classList.remove('bg-primary');
+                micBtn.classList.add('bg-tertiary');
+                aiStatus.innerText = '"À l\'écoute... Décrivez vos observations cliniques."';
+            } else {
+                waveform.classList.remove('recording');
+                micBtn.innerHTML = '<span class="material-symbols-outlined text-sm" data-icon="mic" style="font-variation-settings: \'FILL\' 1;">mic</span> Parler';
+                micBtn.classList.remove('bg-tertiary');
+                micBtn.classList.add('bg-primary');
+                aiStatus.innerText = '"Analyse en cours... Prêt pour la suite."';
+            }
+        });
+
+        // SOS Logic
+        function triggerSOS() {
+            const modal = document.getElementById('sos-modal');
+            const content = document.getElementById('sos-content');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => content.classList.remove('scale-95'), 10);
+        }
+
+        function closeSOS() {
+            const modal = document.getElementById('sos-modal');
+            const content = document.getElementById('sos-content');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Initialize wave animation randomization
+        const bars = document.querySelectorAll('.waveform-bar');
+        bars.forEach(bar => {
+            bar.style.height = (Math.random() * 20 + 5) + 'px';
+            bar.style.animationDuration = (Math.random() * 0.5 + 0.8) + 's';
+        });
+
+        // Table Auto-refresh visual
+        setInterval(() => {
+            const table = document.querySelector('table');
+            table.classList.add('opacity-50');
+            setTimeout(() => {
+                table.classList.remove('opacity-50');
+            }, 300);
+        }, 15000);
+    </script>
+</body></html>

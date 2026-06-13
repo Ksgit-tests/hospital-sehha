@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#066a61",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "ai-gradient-start": "#00685f",
+                    "secondary": "#565e74",
+                    "on-background": "#1d1b1a",
+                    "inverse-surface": "#33302e",
+                    "surface-variant-1": "#f6ece6",
+                    "on-surface-variant": "#3e4947",
+                    "tertiary": "#8e0028",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#920029",
+                    "tertiary-container": "#b90538",
+                    "surface-container": "#f3ecea",
+                    "surface-variant-2": "#f0e6e0",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e8e1de",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#85d5c9",
+                    "text-primary": "#1f1b17",
+                    "primary": "#004e47",
+                    "on-secondary-fixed-variant": "#3e465b",
+                    "on-tertiary-fixed": "#40000d",
+                    "on-secondary": "#ffffff",
+                    "surface-white": "#ffffff",
+                    "tertiary-fixed": "#ffdadb",
+                    "border-subtle": "#eae1da",
+                    "on-primary-fixed": "#00201d",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e8e1de",
+                    "on-secondary-container": "#5a6278",
+                    "on-tertiary-container": "#ffc7ca",
+                    "on-surface": "#1d1b1a",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dfd9d6",
+                    "text-secondary": "#3d4947",
+                    "secondary-container": "#d7dff9",
+                    "surface-container-high": "#ede7e4",
+                    "outline": "#6e7977",
+                    "on-primary-fixed-variant": "#005049",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "surface": "#fff8f5",
+                    "surface-bright": "#fff8f5",
+                    "error-red": "#ba1a1a",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary-fixed-dim": "#85d5c9",
+                    "inverse-on-surface": "#f6efec",
+                    "background": "#fff8f5",
+                    "secondary-fixed": "#dae2fc",
+                    "primary-fixed": "#a1f1e5",
+                    "surface-container-low": "#f9f2ef",
+                    "primary-container": "#00685f",
+                    "on-primary-container": "#93e4d8",
+                    "ai-gradient-end": "#008378",
+                    "outline-variant": "#bec9c6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "16px",
+                    "card-gap": "24px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "48px",
+                    "margin-tablet": "32px",
+                    "gutter-desktop": "24px",
+                    "gutter-tablet": "20px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface-white/70 dark:bg-surface-dim/70 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Patient Profile Avatar" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a female patient with a gentle, calm expression. She is in a brightly lit, modern medical setting with soft warm beige tones in the background. The lighting is diffused and natural, emphasizing a sense of trust and tranquility. The overall aesthetic is clean, medical, and empathetic, matching a light-mode corporate healthcare application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5xQtzVXnmVNtm1lDYMKB1Q1k14orDMA7L3iV8v5zxgaV2nPgS7g9QseNDlvuvsYYQZkzdsV175RPJ-PAwQnPMNyF4LOGrBPJzIU5k9PItxAsKrY-astHDcfDAfMNiqxoUDnDGCBbuYVk0N-zpwTNz605YEYJYW8EgXEJSm_I5BUW2HL93tNQMi49xTNOzRBDqQx2snsJMCY377vuIxPQWg6jqOvVxXb3UWPjLkPxIBTtxSYgpBRyLnxoNSVKLFo-fhItaYxh8DrC9"/>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Sehha AI</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2 active:scale-95 duration-150" data-icon="notifications">notifications</button>
+</header>
+<main class="mt-20 px-margin-mobile max-w-4xl mx-auto">
+<!-- Headline & Stepper -->
+<div class="mb-section-gap">
+<h1 class="text-display-lg-mobile font-display-lg-mobile text-primary mb-4">Antécédents Détaillés</h1>
+<!-- Completion Progress -->
+<div class="bg-surface-container-low p-6 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-3">
+<span class="text-label-md font-label-md text-on-surface-variant">Complétion du profil médical</span>
+<span class="text-label-md font-label-md text-primary font-bold">75%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-3 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-ai-gradient-start to-ai-gradient-end w-3/4 rounded-full transition-all duration-1000 ease-out"></div>
+</div>
+<p class="mt-4 text-caption font-caption text-outline">Dernière étape avant la validation finale par votre praticien.</p>
+</div>
+</div>
+<div class="space-y-card-gap">
+<!-- Section: Chronic Conditions -->
+<section class="bg-surface-white p-6 rounded-lg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="conditions">medical_services</span>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Affections Chroniques</h2>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full flex items-center gap-2 text-label-md font-label-md">
+                        Diabetes <span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full flex items-center gap-2 text-label-md font-label-md">
+                        Asthma <span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<button class="border-2 border-dashed border-outline-variant text-on-surface-variant px-4 py-2 rounded-full flex items-center gap-2 text-label-md font-label-md hover:bg-surface-variant-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Ajouter
+                    </button>
+</div>
+</section>
+<!-- Section: Past Surgeries -->
+<section class="bg-surface-white p-6 rounded-lg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="surgery">charger</span>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Chirurgies Passées</h2>
+</div>
+<div class="space-y-4">
+<!-- Surgery Card -->
+<div class="flex items-center justify-between p-4 bg-surface-variant-1 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+</div>
+<div>
+<h3 class="text-body-md font-bold text-on-surface">Appendectomy</h3>
+<p class="text-caption font-caption text-outline">Clinique du Parc • Juin 2018</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="edit">edit</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant hover:bg-surface-variant-1 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-md font-label-md">Ajouter une intervention</span>
+</button>
+</div>
+</section>
+<!-- Section: Current Treatments (Bento Layout style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<div class="bg-surface-white p-6 rounded-lg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="pill">medication</span>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Traitements en Cours</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="border border-border-subtle p-4 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-sm cursor-pointer" data-icon="info">info</span>
+</div>
+<h4 class="text-body-md font-bold text-primary">Metformin</h4>
+<p class="text-caption text-outline mb-2">500mg • 2 fois par jour</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="text-caption font-bold text-on-surface-variant">Matin / Soir</span>
+</div>
+</div>
+<div class="border border-border-subtle p-4 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-sm cursor-pointer" data-icon="info">info</span>
+</div>
+<h4 class="text-body-md font-bold text-primary">Ventoline</h4>
+<p class="text-caption text-outline mb-2">100µg • Si besoin</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="text-caption font-bold text-on-surface-variant">Prise ponctuelle</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant Insight (Glassmorphism) -->
+<section class="glass-effect bg-surface-white/60 p-6 rounded-xl border border-white/40 shadow-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="bg-gradient-to-br from-ai-gradient-start to-ai-gradient-end p-3 rounded-2xl shadow-md">
+<span class="material-symbols-outlined text-white" data-icon="ai_spark" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h3 class="text-body-lg font-bold text-primary mb-1">Analyse de Sehha AI</h3>
+<p class="text-body-md text-on-surface-variant italic">"Votre traitement pour le diabète semble stable. N'oubliez pas d'indiquer si vous avez eu des épisodes d'hypoglycémie récemment pour affiner votre profil."</p>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-4 pt-8">
+<button class="bg-gradient-to-r from-ai-gradient-start to-ai-gradient-end text-white py-4 px-8 rounded-full font-bold text-body-lg shadow-lg hover:shadow-xl transition-all active:scale-95 duration-150 text-center">
+                    Confirmer les Informations
+                </button>
+<button class="bg-surface-container-highest text-on-surface-variant py-4 px-8 rounded-full font-medium text-body-md hover:bg-surface-variant-2 transition-colors text-center">
+                    Enregistrer pour plus tard
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface dark:bg-surface-dim shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 cursor-pointer hover:bg-surface-container-high transition-colors px-4 rounded-full">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="health" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="text-label-md font-label-md">Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 cursor-pointer hover:bg-surface-container-high transition-colors px-4 rounded-full">
+<span class="material-symbols-outlined" data-icon="chat">smart_toy</span>
+<span class="text-label-md font-label-md">AI Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 cursor-pointer hover:bg-surface-container-high transition-colors px-4 rounded-full">
+<span class="material-symbols-outlined" data-icon="support">support_agent</span>
+<span class="text-label-md font-label-md">Support</span>
+</div>
+</nav>
+<!-- Floating Action Button (FAB) - Suppressed on Details Screen as per guidance -->
+<script>
+        // Micro-interaction: Progress bar pulse on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.querySelector('.bg-gradient-to-r');
+            if(progressBar) {
+                setTimeout(() => {
+                    progressBar.style.width = '75%';
+                }, 500);
+            }
+        });
+
+        // Simple hover lift effect for cards
+        const cards = document.querySelectorAll('section');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

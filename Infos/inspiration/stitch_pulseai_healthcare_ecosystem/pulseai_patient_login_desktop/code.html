@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI | Connexion Patient</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary": "#565e74",
+                    "on-surface": "#1f1b17",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#b90538",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "tertiary-fixed": "#ffdadb",
+                    "secondary-fixed": "#dae2fd",
+                    "surface-container-low": "#fcf2eb",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#f0e6e0",
+                    "surface-variant": "#eae1da",
+                    "surface-dim": "#e2d8d2",
+                    "outline-variant": "#bcc9c6",
+                    "on-background": "#1f1b17",
+                    "inverse-surface": "#342f2b",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#f4fffc",
+                    "surface-container": "#f6ece6",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "outline": "#6d7a77",
+                    "inverse-on-surface": "#f9efe8",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "surface-bright": "#fff8f5",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#008378",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-tertiary-fixed": "#40000d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "primary-fixed": "#89f5e7",
+                    "surface-container-highest": "#eae1da",
+                    "surface": "#fff8f5",
+                    "secondary-container": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#dc2c4f",
+                    "primary": "#00685f",
+                    "surface-tint": "#006a61",
+                    "inverse-primary": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "background": "#fff8f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "64px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "48px",
+                    "unit": "8px",
+                    "container-padding-mobile": "20px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ai-pulse-ring {
+            box-shadow: 0 0 0 0 rgba(0, 104, 95, 0.4);
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 104, 95, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 104, 95, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 104, 95, 0); }
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0, 104, 95, 0.1) 0%, rgba(218, 226, 253, 0.4) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden">
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Left Side: Visual & Branding (Hero) -->
+<section class="hidden md:flex w-1/2 relative flex-col justify-between p-12 hero-gradient overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute -top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-xl ai-pulse-ring">
+<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">pulse_alert</span>
+</div>
+<span class="font-display-lg text-headline-sm text-primary font-black tracking-tight">PulseAI</span>
+</div>
+</div>
+<div class="relative z-10 space-y-6">
+<h1 class="font-display-lg text-display-lg text-on-background leading-tight">
+                    L'intelligence au service de <span class="text-primary italic">votre santé.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    Accédez à votre dossier médical, vos analyses assistées par l'IA et vos prochains rendez-vous en toute sécurité.
+                </p>
+<div class="flex gap-4 items-center">
+<div class="flex -space-x-4">
+<img alt="Doctor 1" class="w-12 h-12 rounded-full border-2 border-white" data-alt="A professional headshot of a friendly female doctor wearing a white clinical coat and a stethoscope, set against a soft blurred medical office background. The lighting is bright and airy, emphasizing a modern healthcare aesthetic with teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1q8mA4hQyQgtORAGX7tGqx-5ZsfxUstOAT_aOg544uykugKJeOtjIazAVdR-ivBJz5pR9syKcXQ-eTWSfPLO_OsWYGWFUf1Kp9zWmE-pgEdkOpGaRwYsuWb4-G_gpe_Kb_rQeXddj7qO7u2TPbA-46OfPrlbeQvQDysXFgwrU5ZTCIaq5eT9rNOHuCoddgUgwfH_Ct7APiPr9fyRXP8Oy9hXEO2ih1xFWRzGYKHqcrnJyPEhSm_sy8Nbn0oIKmOnLq7YRv-0HmV0"/>
+<img alt="Doctor 2" class="w-12 h-12 rounded-full border-2 border-white" data-alt="A professional headshot of a smiling male doctor with glasses, wearing modern blue scrubs. The background is a clean, minimalist hospital corridor with soft lighting and high-end architectural details. The overall mood is trustworthy and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-MLpd0Cayavin33d4kWCZuNgLq_AGJcVJp-fmk9qw4eQysJoA2hEhBv38pYYLAlr8taooUFzQSIHSN4uOZvKQ_rfqkDCZKJd_lqCK294AEZZbevJTFWTGbD-Uoft-QuwLjvGy85vB0plN8S5q9NPELKQdMAFzlek1hQ6WMsk7DH_bpoETp9wvXSCeZEa3Htdv_2lFR3zQHFgwBsbTjg5R3gZI2aVjL74pLF8IUq-32ce4pNEuHR_z6bYcFQ9fg9uMJmD_oLq8bs0"/>
+<img alt="Doctor 3" class="w-12 h-12 rounded-full border-2 border-white" data-alt="A professional headshot of a diverse female specialist in a high-tech medical environment. She is smiling confidently, wearing professional medical attire. The scene is illuminated with cool-toned studio lighting, reflecting a premium digital health platform identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJuurGKTLaE8Tn1BwTWCPFNm76uGp3jCfMGeDOX8BiPclzU0IvtfAonlAkU9lxBev8KsxA1QwB1EpXMfuIwXFtTQqB5d-wv-IuUfZdbI9KqiU49G3hJBoVpUClD41iqe9pVOjYk6805ykQSooNEXxEZjyDb1RxSlboX5cJSbeuXYieyNcsGOAB7MKWUQgj2xnzYZCvfic8gY8inCc4RXNAWz9LhqpDrbKx6gAfwZ32hO1a1g0lpNPadtzo-ztIhOFHnMbILlqLrfw"/>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">
+                        Rejoignez <span class="font-bold text-on-surface">12,000+</span> patients déjà suivis.
+                    </p>
+</div>
+</div>
+<div class="relative z-10 glass-card p-6 rounded-2xl max-w-sm self-start">
+<div class="flex gap-4 items-start">
+<div class="bg-tertiary-fixed p-3 rounded-full">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">security</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-sm text-on-surface">Sécurité de niveau bancaire</h4>
+<p class="text-caption font-caption text-on-surface-variant">Vos données de santé sont chiffrées de bout en bout selon les normes HDS.</p>
+</div>
+</div>
+</div>
+<!-- Main Hero Image -->
+<div class="absolute bottom-0 right-0 w-4/5 h-1/2 opacity-20 pointer-events-none">
+<img alt="Medical Tech" class="w-full h-full object-cover rounded-tl-[100px]" data-alt="A futuristic medical technology visualization showing a soft-glowing DNA double helix or pulse line integrated with digital data points. The style is minimalist and clean, utilizing a palette of medical teal, soft whites, and deep blues. High-end glassmorphism effects and soft bokeh create a serene, advanced wellness atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNngq6i-H9hSBPRAPo8dpjawWXQXrn0EnpPmE1rvKRy2qzIP7LApZcmabpczV9_q281mBAu9rVj8iB2ZvbOzaSOLl439nti-FyH-hS_HxpdtnvAiZOMlN7_2W8PF92x30e49r0J3rbGswbS5XXA2IUW-FvtTswHg5YGjo6G77jAohK4_nhVi09L2ICRIm8_3qRdZEx9tD0MBEkNqz-3bLuTJQCV7W0hPg8BwhMmUbWyHegMOX-XgwTpFaJ-nfE1wFO_JOnfpiUrtY"/>
+</div>
+</section>
+<!-- Right Side: Login Form -->
+<section class="w-full md:w-1/2 flex flex-col justify-center items-center p-6 md:p-12 lg:p-24 bg-surface">
+<!-- Mobile Header -->
+<div class="md:hidden w-full flex justify-between items-center mb-12">
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings: 'FILL' 1;">pulse_alert</span>
+</div>
+<span class="font-bold text-primary">PulseAI</span>
+</div>
+<button class="text-primary font-label-md">S'inscrire</button>
+</div>
+<div class="w-full max-w-md space-y-8">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Ravi de vous revoir</h2>
+<p class="text-on-surface-variant">Veuillez entrer vos identifiants pour accéder à votre espace patient.</p>
+</div>
+<!-- Tabs/Options for Login -->
+<div class="flex bg-surface-container rounded-xl p-1 mb-6">
+<button class="flex-1 py-2 px-4 text-label-md font-label-md rounded-lg bg-surface shadow-sm transition-all text-primary" id="standard-btn">Email</button>
+<button class="flex-1 py-2 px-4 text-label-md font-label-md rounded-lg transition-all text-on-surface-variant hover:text-on-surface" id="cin-btn">N° CIN</button>
+</div>
+<!-- Login Form -->
+<form class="space-y-5" onsubmit="return false">
+<div id="input-group">
+<div class="space-y-2">
+<label class="text-label-md font-label-md text-on-surface-variant ml-1" for="identifier" id="label-identifier">Adresse Email</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" id="icon-identifier">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3.5 bg-surface-container-low border-0 rounded-2xl text-on-surface ring-2 ring-transparent focus:ring-primary focus:bg-white transition-all outline-none" id="identifier" name="identifier" placeholder="nom@exemple.com" type="email"/>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-label-md font-label-md text-on-surface-variant" for="password">Mot de passe</label>
+<a class="text-caption font-caption text-primary hover:underline transition-all" href="#">Oublié ?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="block w-full pl-11 pr-12 py-3.5 bg-surface-container-low border-0 rounded-2xl text-on-surface ring-2 ring-transparent focus:ring-primary focus:bg-white transition-all outline-none" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 px-1">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-0 transition-all bg-surface-container-low" id="remember" type="checkbox"/>
+<label class="text-label-md font-label-md text-on-surface-variant select-none" for="remember">Se souvenir de moi</label>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-2xl shadow-lg hover:shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all duration-200 flex justify-center items-center gap-2">
+<span>Se connecter</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-caption font-caption">
+<span class="px-4 bg-surface text-on-surface-variant">OU CONTINUER AVEC</span>
+</div>
+</div>
+<!-- Biometric & Social -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 px-4 bg-surface-container-high rounded-2xl hover:bg-surface-variant transition-colors border border-outline-variant/30 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">fingerprint</span>
+<span class="text-label-md font-label-md">Biométrie</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 px-4 bg-surface-container-high rounded-2xl hover:bg-surface-variant transition-colors border border-outline-variant/30 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">face</span>
+<span class="text-label-md font-label-md">Face ID</span>
+</button>
+</div>
+<p class="text-center text-label-md font-label-md text-on-surface-variant mt-12">
+                    Nouveau sur PulseAI ? 
+                    <a class="text-primary font-bold hover:underline ml-1" href="#">Créer un compte</a>
+</p>
+</div>
+<!-- Footer Small Print -->
+<footer class="mt-16 md:mt-24 flex flex-wrap justify-center gap-6 text-caption font-caption text-outline">
+<a class="hover:text-primary" href="#">Conditions d'utilisation</a>
+<a class="hover:text-primary" href="#">Confidentialité</a>
+<a class="hover:text-primary" href="#">Aide</a>
+</footer>
+</section>
+</main>
+<script>
+        // Tab switching logic
+        const standardBtn = document.getElementById('standard-btn');
+        const cinBtn = document.getElementById('cin-btn');
+        const labelIdentifier = document.getElementById('label-identifier');
+        const inputIdentifier = document.getElementById('identifier');
+        const iconIdentifier = document.getElementById('icon-identifier');
+
+        cinBtn.addEventListener('click', () => {
+            cinBtn.classList.add('bg-surface', 'shadow-sm', 'text-primary');
+            cinBtn.classList.remove('text-on-surface-variant');
+            standardBtn.classList.remove('bg-surface', 'shadow-sm', 'text-primary');
+            standardBtn.classList.add('text-on-surface-variant');
+            
+            labelIdentifier.textContent = 'Numéro CIN';
+            inputIdentifier.placeholder = 'Ex: AB123456';
+            inputIdentifier.type = 'text';
+            iconIdentifier.textContent = 'badge';
+        });
+
+        standardBtn.addEventListener('click', () => {
+            standardBtn.classList.add('bg-surface', 'shadow-sm', 'text-primary');
+            standardBtn.classList.remove('text-on-surface-variant');
+            cinBtn.classList.remove('bg-surface', 'shadow-sm', 'text-primary');
+            cinBtn.classList.add('text-on-surface-variant');
+            
+            labelIdentifier.textContent = 'Adresse Email';
+            inputIdentifier.placeholder = 'nom@exemple.com';
+            inputIdentifier.type = 'email';
+            iconIdentifier.textContent = 'mail';
+        });
+
+        // Simple input focus effects handled by Tailwind focus: classes
+        // Add subtle scale interaction to buttons via CSS transition
+    </script>
+</body></html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI Admin Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f5;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(0, 104, 95, 0.15);
+        }
+        .ai-pulse-border {
+            position: relative;
+        }
+        .ai-pulse-border::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, #00685f, #6bd8cb, #00685f);
+            z-index: -1;
+            animation: pulse-glow 3s infinite linear;
+            opacity: 0.3;
+        }
+        @keyframes pulse-glow {
+            0% { filter: blur(5px); opacity: 0.2; }
+            50% { filter: blur(10px); opacity: 0.5; }
+            100% { filter: blur(5px); opacity: 0.2; }
+        }
+        .heatmap-teal { fill: #00685f; opacity: 0.2; }
+        .heatmap-coral { fill: #b90538; opacity: 0.6; }
+        
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .ambulance-dot {
+            animation: bounce-subtle 2s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary-fixed": "#dae2fd",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-high": "#f0e6e0",
+                    "on-primary-container": "#f4fffc",
+                    "background": "#fff8f5",
+                    "on-surface-variant": "#3d4947",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#eae1da",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-container": "#dc2c4f",
+                    "tertiary": "#b90538",
+                    "surface-bright": "#fff8f5",
+                    "on-secondary-container": "#5c647a",
+                    "on-error-container": "#93000a",
+                    "primary": "#00685f",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f6ece6",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#fcf2eb",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "on-tertiary-fixed": "#40000d",
+                    "surface-tint": "#006a61",
+                    "outline-variant": "#bcc9c6",
+                    "outline": "#6d7a77",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fff8f5",
+                    "secondary-container": "#dae2fd",
+                    "inverse-on-surface": "#f9efe8",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container-highest": "#eae1da",
+                    "on-background": "#1f1b17",
+                    "inverse-primary": "#6bd8cb",
+                    "on-surface": "#1f1b17",
+                    "inverse-surface": "#342f2b",
+                    "surface-dim": "#e2d8d2",
+                    "secondary": "#565e74",
+                    "primary-container": "#008378"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-desktop": "48px",
+                    "unit": "8px",
+                    "section-gap": "64px",
+                    "container-padding-mobile": "20px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl text-primary font-headline-sm text-headline-sm shadow-sm border-b border-white/20 docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-display-lg-mobile font-bold text-primary">PulseAI</span>
+<div class="hidden md:flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md font-label-md w-64" placeholder="Search Command Center..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-fixed rounded-xl hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="hospital">local_hospital</span>
+<span class="font-label-md text-label-md">Central Hospital</span>
+</button>
+<span class="material-symbols-outlined p-2 hover:bg-primary-container/10 rounded-full transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-2 hover:bg-primary-container/10 rounded-full transition-colors cursor-pointer" data-icon="settings">settings</span>
+<img alt="User Medical Profile" class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A professional medical administrator headshot with high-end, soft studio lighting. The person is wearing a modern navy medical scrub top. The background is a blurred, high-tech hospital corridor with soft teal and white tones, creating a clean, empathetic, and authoritative professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGUYRwhgnHFeWbGmpN1HwqG1arSjT-cdW3zzxoq5Uke-c95Vv5bmkYJ8kBtKlRoRurEdNC9HHIQV6jhhZ1nElrxJIJBlRkyoRVHDXIfJAxInrTOMn3ubYVSJzzG2Qm6TcOCdXzU8j12EhkMeaHzLuT2QGw8APDeZgtUX_bo0LrOVVUp5xO4Iah61NOHOx6aXyzfwcT2dhDVql5Qtu0kQ2GHmya1R9Ur5mIDJM51uUvvmPTtpTb9kHE50W5woRFX1NlcIzJxp-5VK0"/>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-80px)]">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low/90 backdrop-blur-2xl text-primary border-r border-white/10 shadow-xl h-screen w-72 fixed left-0 top-0 hidden lg:flex flex-col py-8 gap-2 z-40 mt-20">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-black text-on-surface">PulseAI</h2>
+<p class="font-label-md text-label-md opacity-70">Intelligence Suite</p>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary text-white font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Consultation
+                </button>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-md text-label-md">Patient Records</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="travel_explore">travel_explore</span>
+<span class="font-label-md text-label-md">Department Finder</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/20">
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-2 rounded-xl hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-2 rounded-xl hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 flex-grow p-container-padding-mobile md:p-container-padding-desktop">
+<div class="max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-section-gap">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-2">Command Center</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Real-time enterprise orchestration. Monitoring all wards, emergency response, and predictive healthcare logistics.</p>
+</div>
+<div class="flex gap-3 mt-4 md:mt-0">
+<div class="px-4 py-2 glass-card rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-md font-label-md text-primary uppercase">Live Stream Active</span>
+</div>
+<div class="px-4 py-2 bg-surface-container-highest rounded-full text-on-surface text-label-md font-label-md">
+                            Updated 2s ago
+                        </div>
+</div>
+</div>
+<!-- Bento Grid: Top Row KPIs -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
+<!-- Bed Occupancy -->
+<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Bed Occupancy</p>
+<h3 class="text-headline-md font-headline-md text-on-surface">84%</h3>
+</div>
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-xl" data-icon="bed">bed</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-caption text-on-surface-variant">
+<span>Current Load</span>
+<span class="text-tertiary">Critical &gt; 90%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container" style="width: 84%;"></div>
+</div>
+<p class="text-caption font-caption text-primary">+2% predictive saturation in 1hr</p>
+</div>
+</div>
+<!-- ER Status -->
+<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">ER Status</p>
+<h3 class="text-headline-md font-headline-md text-tertiary">High Load</h3>
+</div>
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary/10 rounded-xl" data-icon="emergency">emergency</span>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-caption font-caption rounded-full">12 Pending</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-caption font-caption rounded-full">Avg Wait: 42m</span>
+</div>
+</div>
+<!-- Staff Efficiency -->
+<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Staff Efficiency</p>
+<h3 class="text-headline-md font-headline-md text-on-surface">92.4%</h3>
+</div>
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary/10 rounded-xl" data-icon="groups">groups</span>
+</div>
+<div class="flex -space-x-3 overflow-hidden">
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Close-up of a diverse medical staff member smiling confidently, soft natural lighting in a modern clinic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1IcuEkHxtaqXmrL9Mvg5b9RWiETRr0TjystSe6hDLYfDrrC_nSTsEvIFuTogDpImAGhHOL6ZZyHws9k9Cvull3f89Wtjcez_26yxcTV2wf7GFp1K4uAJUe1ViD1MnL4J3m9mMulsVPKRjwKpF7QcVvJod75zwuC9vp1qsSKCZTtJakQeVhvUEoFPYg10PFQ11ogc8oAW519npmPBX8aCGznDjqgDH6VOcB6VQ8dAkDRfE8-lvV0sNJaVyGTiKrSDd2WZhl3ATK8"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="A male doctor in a white coat looking at a tablet, focused expression, blurred hospital background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3PFeqkIDtBlID3QFI25ij0RxRvXLaIJvv-AcI9PPkP9IJY_ru_m3ZKjKIBOMYAbmqTkvWho39bBYeMBf2EQxbqPaqPhnAtz3vyipNmDfZyLw8iZKrnN9r8iYri9rmyFe_hXnA1xl6Vu0DFU4GxYnIqh3xZX6CZMCQa4gx3yfDjonI8qtG9tH8LU-qsbtzUJ6pO2Vcl4R7PX4oirvuNAqi1mteieniH2_4n22tDtf96TfYbkhUyo7unnugc8YakYbL7hVuDkWqGiM"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="A female nurse in blue scrubs checking medical equipment, soft teal lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmII6hq6uu49FbTqW87HwvBjgptFroGX9F3G2N8gWlzRetPBc4lyJnmgNuvEavnBQJvb35Wv4Q0910Jn0df_LESTjUHiuWUxXS1P9SfDHboduXzBzyZ18jt62Zflx30tgWXQWHVHLmmb5akq45puyGNfClN5su2lpy3qN_c3mk__OTY4RkRhC2DEuZm6I5N5Z3WNtGxBDUZQHgBbN03M-7ZOSTvajU6tmucvvzvk5tpxXjXHPLIkccxHXn56StmWBOAJP6ctqmSno"/>
+<div class="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-white bg-surface-container text-caption font-caption text-on-surface-variant">+42</div>
+</div>
+</div>
+<!-- Stock Alerts -->
+<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Stock Alerts</p>
+<h3 class="text-headline-md font-headline-md text-on-surface">3 Pending</h3>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant p-2 bg-tertiary-fixed rounded-xl" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex items-center gap-2 text-caption font-caption text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span>O- Negative Blood Supply Low</span>
+</div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- 3D Isometric Map Column (Left) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<div class="glass-card rounded-3xl p-8 h-[600px] relative overflow-hidden">
+<div class="flex justify-between items-center mb-6 relative z-10">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Interactive Floor Plan</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">Main Campus - Building A &amp; B Heatmaps</p>
+</div>
+<div class="flex bg-surface-container p-1 rounded-xl">
+<button class="px-4 py-2 bg-white rounded-lg shadow-sm text-label-md font-label-md">Level 1</button>
+<button class="px-4 py-2 text-on-surface-variant text-label-md font-label-md">Level 2</button>
+<button class="px-4 py-2 text-on-surface-variant text-label-md font-label-md">Level 3</button>
+</div>
+</div>
+<!-- Map Illustration Placeholder -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
+<svg class="scale-125" fill="none" height="600" viewbox="0 0 800 600" width="800" xmlns="http://www.w3.org/2000/svg">
+<path d="M400 100L700 250L400 400L100 250L400 100Z" fill="#F0E6E0" stroke="#BCC9C6" stroke-width="2"></path>
+<path d="M100 250V400L400 550V400L100 250Z" fill="#EAE1DA" stroke="#BCC9C6" stroke-width="2"></path>
+<path d="M700 250V400L400 550V400L700 250Z" fill="#E2D8D2" stroke="#BCC9C6" stroke-width="2"></path>
+<!-- Heat Zones -->
+<circle class="heatmap-teal" cx="350" cy="220" r="40"></circle>
+<circle class="heatmap-coral" cx="500" cy="300" r="60"></circle>
+<circle class="heatmap-teal" cx="400" cy="450" r="35"></circle>
+<circle class="heatmap-teal" cx="200" cy="320" r="50"></circle>
+</svg>
+</div>
+<!-- Dynamic Department Tags -->
+<div class="relative w-full h-full">
+<div class="absolute top-1/4 left-1/4 p-4 glass-card rounded-2xl shadow-xl flex items-center gap-3 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary" data-icon="emergency">emergency</span>
+<div>
+<p class="text-label-md font-black">Emergency Ward</p>
+<p class="text-caption text-on-surface-variant">Capacity: 92%</p>
+</div>
+</div>
+<div class="absolute top-1/2 right-1/4 p-4 glass-card rounded-2xl shadow-xl flex items-center gap-3 border-l-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary" data-icon="monitor_heart">monitor_heart</span>
+<div>
+<p class="text-label-md font-black">ICU South</p>
+<p class="text-caption text-on-surface-variant">Critical Alert: 2 New Admits</p>
+</div>
+</div>
+<div class="absolute bottom-1/4 left-1/3 p-4 glass-card rounded-2xl shadow-xl flex items-center gap-3 border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary" data-icon="biotech">biotech</span>
+<div>
+<p class="text-label-md font-black">Diagnostics Lab</p>
+<p class="text-caption text-on-surface-variant">Operating at Peak</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Emergency Command Center: Ambulance GPS -->
+<div class="glass-card rounded-3xl p-8 min-h-[400px]">
+<div class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary animate-pulse" data-icon="fmd_good">fmd_good</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Emergency Logistics Map</h2>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                                    Full Dispatch View <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative bg-surface-container rounded-2xl h-64 overflow-hidden">
+<!-- Map Placeholder -->
+<img alt="City Map View" class="w-full h-full object-cover opacity-60 grayscale" data-alt="A minimalist digital city map illustration with clean lines and a soft medical blue-gray color palette. The map shows suburban streets and a major hospital landmark in the center. The visual style is high-end, clean, and professional, suitable for a healthcare logistics interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgpyzBg3prNEq9VRqmmf7y7PxhfFs4ozXuTVGaCLnGsQVf-SWF1MS0k7FcBLUin5g8KKDfChLgkbciHyL8jdAJ_ekOklv8e-fitEVi3eESbklfL_iJbk61VOA5KKWDdkokNrcu5eK1yhdGUYjfsfA6i5Vy11v9I17Qn27sNXdVsveRQ0bkvN_22RChSyX2CtcLtwCq-DqLeeKn88XtHB1bEFKohU6c3NB-1WNoH6CD8RVXtVeitRUSmm8LK2be-BT95zy4yJb0qRs"/>
+<!-- GPS Pulse Dots -->
+<div class="absolute top-1/4 left-1/3 ambulance-dot">
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="ambulance">ambulance</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 ambulance-dot" style="animation-delay: 0.5s;">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="ambulance">ambulance</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-2xl flex justify-between items-center border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div>
+<p class="text-label-md font-black">Unit AMB-402</p>
+<p class="text-caption text-on-surface-variant">Code Red - Trauma</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-md text-tertiary font-bold">ETA 4m</p>
+<p class="text-caption">0.8 mi away</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-2xl flex justify-between items-center border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div>
+<p class="text-label-md font-black">Unit AMB-109</p>
+<p class="text-caption text-on-surface-variant">Routine Transfer</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-md text-primary font-bold">ETA 12m</p>
+<p class="text-caption">3.2 mi away</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-2xl flex justify-between items-center border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="text-label-md font-black">Unit AMB-883</p>
+<p class="text-caption text-on-surface-variant">Returning to Base</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-md text-secondary font-bold">ETA 7m</p>
+<p class="text-caption">1.5 mi away</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Predictive Column (Right) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- AI Predictive Analytics Card -->
+<div class="ai-pulse-border glass-card rounded-3xl p-8">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-xl" data-icon="auto_graph">auto_graph</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Predictive Surge</h2>
+</div>
+<div class="mb-8">
+<p class="text-label-md font-label-md text-on-surface-variant mb-6">Estimated Patient Surge (Next 4h)</p>
+<div class="flex items-end gap-2 h-48 mb-4">
+<div class="flex-grow bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40" style="height: 40%;"></div>
+<div class="flex-grow bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40" style="height: 55%;"></div>
+<div class="flex-grow bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40" style="height: 75%;"></div>
+<div class="flex-grow bg-tertiary rounded-t-lg transition-all hover:scale-110 relative group" style="height: 95%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-background text-white text-caption px-2 py-1 rounded hidden group-hover:block whitespace-nowrap">
+                                            Peak Surge
+                                        </div>
+</div>
+<div class="flex-grow bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40" style="height: 60%;"></div>
+</div>
+<div class="flex justify-between text-caption font-caption text-on-surface-variant">
+<span>14:00</span>
+<span>15:00</span>
+<span>16:00</span>
+<span class="font-bold text-tertiary">17:00</span>
+<span>18:00</span>
+</div>
+</div>
+<div class="p-4 bg-primary-container/10 rounded-2xl border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<div class="text-caption text-on-primary-fixed-variant">
+<p class="font-bold mb-1">AI Reasoning:</p>
+                                        Local marathon event concluding at 16:30. Forecasted increase in dehydration and minor trauma cases in ER.
+                                    </div>
+</div>
+</div>
+</div>
+<!-- Live Feed Widget -->
+<div class="glass-card rounded-3xl p-8 flex-grow">
+<h2 class="text-label-md font-black text-on-surface mb-6 uppercase tracking-widest">Recent Activity</h2>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="min-w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">Surgeon DR. MILLER clocked in</p>
+<p class="text-caption text-on-surface-variant">On-call: Cardiology Dept.</p>
+<p class="text-[10px] text-primary mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="min-w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="notification_important">notification_important</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">Maintenance Alert: Elevator 4</p>
+<p class="text-caption text-on-surface-variant">Scheduled inspection delayed by high traffic.</p>
+<p class="text-[10px] text-on-surface-variant mt-1">15 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="min-w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="bloodtype">bloodtype</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">Blood Bank Restock</p>
+<p class="text-caption text-on-surface-variant">Batch #4492-B processed successfully.</p>
+<p class="text-[10px] text-on-surface-variant mt-1">42 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Administrative AI Assistant Chat Bubble -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="hidden glass-card rounded-3xl w-80 h-96 mb-4 shadow-2xl flex flex-col p-4 ai-pulse-border overflow-hidden" id="ai-chat-window">
+<div class="flex justify-between items-center mb-4 pb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+<p class="text-label-md font-bold text-primary">Pulse Admin AI</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant" data-icon="close" onclick="toggleAIChat()">close</button>
+</div>
+<div class="flex-grow overflow-y-auto space-y-3 mb-4 pr-2">
+<div class="bg-primary/10 rounded-2xl p-3 text-caption">
+                    Hello Administrator. I am monitoring 42 active flows. How can I assist you with hospital operations today?
+                </div>
+<div class="bg-surface-container-highest rounded-2xl p-3 text-caption text-right ml-8">
+                    What's the status of the blood supply for the upcoming surgery peak?
+                </div>
+<div class="bg-primary/10 rounded-2xl p-3 text-caption">
+                    O- Negative is currently at 14% capacity. I have already initiated an auto-requisition from the Regional Bank. Estimated arrival: 28 minutes.
+                </div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container border-none rounded-xl px-4 py-2 text-label-md focus:ring-2 focus:ring-primary/50" placeholder="Type a query..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-primary material-symbols-outlined" data-icon="send">send</button>
+</div>
+</div>
+<button class="flex items-center gap-3 px-6 py-4 bg-primary text-white rounded-full shadow-2xl hover:scale-105 transition-transform group" onclick="toggleAIChat()">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Pulse Admin AI: Ready for queries</span>
+</button>
+</div>
+<script>
+        function toggleAIChat() {
+            const chat = document.getElementById('ai-chat-window');
+            chat.classList.toggle('hidden');
+        }
+
+        // Add a slight parallax/tilt effect to cards on mousemove
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                card.style.transform = `perspective(1000px) rotateY(${dx / 30}deg) rotateX(${-dy / 30}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

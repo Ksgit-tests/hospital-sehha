@@ -1,0 +1,62 @@
+# ============================================
+# Sehha AI Hospital — .gitignore
+# ============================================
+
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+dist-ssr/
+web-build/
+*.tsbuildinfo
+
+# Environnement
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+Thumbs.db
+ehthumbs.db
+
+# AI / Dev
+**/AGENTS.md
+**/CLAUDE.md
+session-*.md
+**/rap.md
+**/recap.md
+
+# React Native / Expo
+sehha-mobile/.expo/
+sehha-mobile/ios/
+sehha-mobile/android/
+sehha-mobile/*.jks
+sehha-mobile/*.p8
+sehha-mobile/*.p12
+sehha-mobile/*.key
+sehha-mobile/*.mobileprovision
+sehha-mobile/*.orig.*
+sehha-mobile/.metro-health-check*
+
+# TypeScript
+*.tsbuildinfo

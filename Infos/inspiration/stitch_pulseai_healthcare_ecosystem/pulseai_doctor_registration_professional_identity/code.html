@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI - Professional Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-variant": "#eae1da",
+                    "inverse-on-surface": "#f9efe8",
+                    "on-surface": "#1f1b17",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "background": "#fff8f5",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#f0e6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline": "#6d7a77",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "inverse-primary": "#6bd8cb",
+                    "surface": "#fff8f5",
+                    "secondary-fixed": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f5",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "inverse-surface": "#342f2b",
+                    "primary-fixed": "#89f5e7",
+                    "outline-variant": "#bcc9c6",
+                    "surface-container-highest": "#eae1da",
+                    "secondary": "#565e74",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary": "#b90538",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#e2d8d2",
+                    "on-background": "#1f1b17",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container": "#f6ece6",
+                    "primary-container": "#008378",
+                    "surface-container-low": "#fcf2eb",
+                    "on-secondary-fixed": "#131b2e",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#dc2c4f",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-container": "#5c647a",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed": "#40000d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "64px",
+                    "unit": "8px",
+                    "container-padding-desktop": "48px",
+                    "gutter": "24px",
+                    "container-padding-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ai-pulse-border {
+            position: relative;
+        }
+        .ai-pulse-border::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 1rem;
+            background: linear-gradient(45deg, #00685f, #6bd8cb, #00685f);
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.01); }
+        }
+        .step-active {
+            box-shadow: 0 0 0 4px rgba(0, 104, 95, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- TopNavBar (Suppressed for focused registration journey as per rules, using a simplified Header) -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-white/20 shadow-sm px-container-padding-mobile md:px-container-padding-desktop py-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm font-black text-primary">PulseAI</span>
+<div class="h-6 w-px bg-outline-variant/30 hidden md:block"></div>
+<span class="font-label-md text-label-md text-on-surface-variant hidden md:block">Provider Enrollment</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Language Toggle -->
+<div class="flex bg-surface-container rounded-full p-1 border border-outline-variant/20">
+<button class="px-3 py-1 text-label-md font-label-md bg-white text-primary rounded-full shadow-sm transition-all">EN</button>
+<button class="px-3 py-1 text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all">FR</button>
+</div>
+<button class="p-2 hover:bg-primary-container/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-12 md:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Side Guidance Panel (Bento Style) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Registration Progress Card -->
+<div class="bg-white rounded-xl p-8 shadow-[10px_30px_60px_-15px_rgba(0,104,95,0.1)] border border-white/40">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6">Onboarding</h2>
+<nav class="space-y-8 relative">
+<!-- Progress Line -->
+<div class="absolute left-[15px] top-2 bottom-2 w-0.5 bg-surface-container-highest"></div>
+<!-- Step 1 (Active) -->
+<div class="relative flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center z-10 step-active">
+<span class="font-label-md text-label-md">01</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Professional Identity</p>
+<p class="font-caption text-caption text-on-surface-variant">Full name and medical credentials</p>
+</div>
+</div>
+<!-- Step 2 (Pending) -->
+<div class="relative flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center z-10">
+<span class="font-label-md text-label-md">02</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Verification</p>
+<p class="font-caption text-caption text-on-surface-variant">Diplomas and ID uploads</p>
+</div>
+</div>
+<!-- Step 3 (Pending) -->
+<div class="relative flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center z-10">
+<span class="font-label-md text-label-md">03</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">AI Configuration</p>
+<p class="font-caption text-caption text-on-surface-variant">Tailor your assistance suite</p>
+</div>
+</div>
+</nav>
+</div>
+<!-- AI Pulse Widget (Brand Hint) -->
+<div class="ai-pulse-border bg-white rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Assistant Note</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                        "Welcome to PulseAI. Please ensure your Professional ID matches your national registry for instantaneous verification."
+                    </p>
+</div>
+<!-- Support Banner -->
+<div class="bg-primary-container/10 rounded-xl p-6 border border-primary/10">
+<p class="font-label-md text-label-md text-primary mb-2">Need Help?</p>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Our provider support team is available 24/7 for technical assistance.</p>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:gap-3 transition-all">
+                        Contact Support <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</aside>
+<!-- Main Form Canvas -->
+<section class="lg:col-span-8">
+<div class="glass-panel rounded-3xl p-8 md:p-12 shadow-sm">
+<div class="mb-10">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Professional Identity</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Fill in your clinical details to begin the credentialing process.</p>
+</div>
+<form action="#" class="space-y-8" id="registration-form">
+<!-- Full Name Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="first_name">First Name</label>
+<input class="bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3.5 transition-all text-body-md outline-none" id="first_name" placeholder="e.g. Jean-Pierre" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="last_name">Last Name</label>
+<input class="bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3.5 transition-all text-body-md outline-none" id="last_name" placeholder="e.g. Dubois" type="text"/>
+</div>
+</div>
+<!-- Professional ID & Specialization -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-2 relative">
+<label class="font-label-md text-label-md text-on-surface-variant px-1 flex justify-between" for="medical_id">
+                                    Professional ID (RPPS)
+                                    <span class="text-primary/60 cursor-help" title="National health professional identifier">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">badge</span>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl pl-12 pr-4 py-3.5 transition-all text-body-md outline-none" id="medical_id" placeholder="11 digits identifier" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="specialization">Clinical Specialization</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">medical_services</span>
+<select class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl pl-12 pr-4 py-3.5 transition-all text-body-md outline-none appearance-none" id="specialization">
+<option disabled="" selected="" value="">Select specialization</option>
+<option value="cardiology">Cardiology</option>
+<option value="neurology">Neurology</option>
+<option value="pediatrics">Pediatrics</option>
+<option value="general_practice">General Practice</option>
+<option value="radiology">Radiology</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Contact Details -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="email">Work Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl pl-12 pr-4 py-3.5 transition-all text-body-md outline-none" id="email" placeholder="doctor@hospital.org" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="phone">Mobile Contact</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">call</span>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl pl-12 pr-4 py-3.5 transition-all text-body-md outline-none" id="phone" placeholder="+33 6 00 00 00 00" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Organization Logic (Bento card style) -->
+<div class="bg-surface-container-high/40 p-6 rounded-2xl border border-outline-variant/30 mt-4">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-white rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-primary">domain</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Primary Hospital Affiliation</p>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Connecting to your medical center enables collaborative AI charting.</p>
+<input class="w-full bg-white border border-outline-variant/30 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3 transition-all text-body-md outline-none" placeholder="Search hospital or clinic name..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-outline-variant/20">
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" type="button">
+                                Save Progress
+                            </button>
+<div class="flex gap-4 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-10 py-3.5 bg-gradient-to-r from-primary to-[#008378] text-white font-label-md text-label-md rounded-xl hover:shadow-[0_10px_30px_-5px_rgba(0,104,95,0.4)] transform active:scale-95 transition-all" type="submit">
+                                    Save &amp; Continue
+                                </button>
+</div>
+</div>
+</form>
+</div>
+</section>
+</div>
+</main>
+<!-- Visual Empathy Section: Background Elements -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] bg-primary-fixed/20 blur-[120px] rounded-full"></div>
+<div class="absolute top-[40%] -left-[10%] w-[50%] h-[50%] bg-secondary-fixed/20 blur-[100px] rounded-full"></div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input, select');
+            
+            inputs.forEach(input => {
+                // Focus states
+                input.addEventListener('focus', () => {
+                    input.parentElement.classList.add('scale-[1.01]');
+                    input.parentElement.style.transition = 'transform 0.2s ease-out';
+                });
+                
+                input.addEventListener('blur', () => {
+                    input.parentElement.classList.remove('scale-[1.01]');
+                });
+            });
+
+            // Toggle logic simulation
+            const langButtons = document.querySelectorAll('header .bg-surface-container button');
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    langButtons.forEach(b => {
+                        b.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+                        b.classList.add('text-on-surface-variant');
+                    });
+                    btn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+                    btn.classList.remove('text-on-surface-variant');
+                });
+            });
+
+            // Form Submit Bounce
+            const form = document.getElementById('registration-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button[type="submit"]');
+                btn.innerHTML = '<span class="flex items-center gap-2">Processing <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div></span>';
+                
+                setTimeout(() => {
+                    alert('Identity saved. Moving to Step 2: Verification.');
+                    btn.innerHTML = 'Save & Continue';
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>

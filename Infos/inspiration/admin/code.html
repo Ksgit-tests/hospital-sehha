@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sehha AI - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bec9c6",
+                    "on-secondary-fixed-variant": "#3e465b",
+                    "tertiary-container": "#b90538",
+                    "primary-container": "#00685f",
+                    "on-background": "#1d1b1a",
+                    "surface-variant-1": "#f6ece6",
+                    "surface-variant-2": "#f0e6e0",
+                    "inverse-surface": "#33302e",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-tertiary-container": "#ffc7ca",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fff8f5",
+                    "secondary-fixed": "#dae2fc",
+                    "on-tertiary-fixed": "#40000d",
+                    "text-secondary": "#3d4947",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#85d5c9",
+                    "surface": "#fff8f5",
+                    "on-surface": "#1d1b1a",
+                    "text-primary": "#1f1b17",
+                    "ai-gradient-end": "#008378",
+                    "surface-container-highest": "#e8e1de",
+                    "tertiary-fixed": "#ffdadb",
+                    "surface-container": "#f3ecea",
+                    "on-surface-variant": "#3e4947",
+                    "ai-gradient-start": "#00685f",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#ede7e4",
+                    "surface-tint": "#066a61",
+                    "primary-fixed-dim": "#85d5c9",
+                    "surface-variant": "#e8e1de",
+                    "secondary": "#565e74",
+                    "primary": "#004e47",
+                    "on-tertiary-fixed-variant": "#920029",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary-container": "#d7dff9",
+                    "surface-container-low": "#f9f2ef",
+                    "surface-dim": "#dfd9d6",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#a1f1e5",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "error-red": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "outline": "#6e7977",
+                    "inverse-on-surface": "#f6efec",
+                    "border-subtle": "#eae1da",
+                    "on-primary-container": "#93e4d8",
+                    "on-secondary-container": "#5a6278",
+                    "on-primary-fixed": "#00201d",
+                    "tertiary": "#8e0028",
+                    "surface-white": "#ffffff",
+                    "background": "#fff8f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-tablet": "32px",
+                    "margin-desktop": "48px",
+                    "card-gap": "24px",
+                    "margin-mobile": "20px",
+                    "gutter-tablet": "20px",
+                    "gutter-mobile": "16px",
+                    "gutter-desktop": "24px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff8f5; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .active-tab { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .kpi-card:hover { transform: translateY(-4px); }
+        .sparkline {
+            background: linear-gradient(90deg, rgba(0,104,95,0.1) 0%, rgba(0,104,95,0) 100%);
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Authority: JSON) -->
+<nav class="w-60 h-screen fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-lowest flex flex-col h-full py-6 px-4 gap-2 border-r border-border-subtle z-50">
+<div class="flex items-center gap-3 px-4 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Sehha Admin</h1>
+<p class="font-caption text-caption text-on-surface-variant opacity-70">Hospital System</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Global View -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl cursor-pointer" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Global View</span>
+</a>
+<!-- Users (Active) -->
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container dark:bg-primary-fixed-dim dark:text-on-primary-fixed rounded-xl px-4 py-3 active-tab cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md font-bold">Users</span>
+</a>
+<!-- Services -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl cursor-pointer" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<!-- Equipment -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl cursor-pointer" href="#">
+<span class="material-symbols-outlined">medical_information</span>
+<span class="font-label-md text-label-md">Equipment</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-xl cursor-pointer" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-border-subtle flex flex-col gap-1">
+<button class="w-full bg-tertiary text-on-tertiary py-3 px-4 rounded-xl font-label-md flex items-center justify-center gap-2 mb-4 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+                Emergency Alert
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-xl text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="w-full h-16 sticky top-0 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm flex justify-between items-center px-gutter-desktop z-40 transition-all duration-200">
+<div class="flex items-center gap-4 flex-grow max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 font-body-md text-body-md" placeholder="Search hospital resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors cursor-pointer active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors cursor-pointer active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-border-subtle mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md font-bold text-on-surface">Admin Root</p>
+<p class="font-caption text-caption text-on-surface-variant">System Manager</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a hospital administrator in a clean, high-key office setting. The lighting is soft and corporate, matching a modern light-mode medical aesthetic. He is wearing a minimalist dark navy blazer and a white shirt, looking approachable yet authoritative. The background is a blurred high-end medical facility corridor with glass and teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb0q1qJMRvX59aY2eWMDLACnedXlGXvSjl-3UjZHtMKMFPGdCZZ24m-XRuWDp3lZlvN1LPfotiAAwgCu1lKRE4Tm9kFN-Po9ihvN0OipuD93R3UTmIN4gGplIuXdeWgWEYp9uluQ926ahERTs__Ri1Q1wnwWivpHB-151ZMlcIFyVCFdRS85Ul0-L3Sm0yXhArpn63Ibwp-lzYc-eOnpGT5yEVPB3LvCiY6KsJ2vdvH2tKlyx206ouqkAGf6EC_zJM_6p-nQls0lqH"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop space-y-card-gap">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Gestion des Utilisateurs</h2>
+<p class="text-on-surface-variant font-body-lg">Administrez les accès et rôles du personnel hospitalier.</p>
+</div>
+<button class="bg-primary hover:bg-ai-gradient-end text-on-primary px-8 py-4 rounded-xl font-headline-sm text-[16px] shadow-lg shadow-primary/20 flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined">person_add</span>
+                    Ajouter un utilisateur
+                </button>
+</div>
+<!-- KPIs Section (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- KPI 1 -->
+<div class="kpi-card bg-surface-white p-6 rounded-xl shadow-sm border border-border-subtle transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container/10 rounded-2xl text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="flex items-center gap-1 text-primary-fixed-dim font-bold font-caption">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<h3 class="text-on-surface-variant font-label-md mb-1">Utilisateurs Totaux</h3>
+<div class="flex items-baseline gap-4">
+<span class="font-display-lg text-display-lg text-primary">142</span>
+<div class="flex-grow h-10 sparkline flex items-end gap-[2px]">
+<div class="w-full bg-primary/20 h-[20%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-primary/30 h-[35%] rounded-t-sm"></div>
+<div class="w-full bg-primary/40 h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-primary/50 h-[80%] rounded-t-sm"></div>
+<div class="w-full bg-primary/60 h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-primary/80 h-[95%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="kpi-card bg-surface-white p-6 rounded-xl shadow-sm border border-border-subtle transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/30 rounded-2xl text-secondary">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant font-label-md mb-1">Services Actifs</h3>
+<span class="font-display-lg text-display-lg text-secondary">12</span>
+<p class="font-caption text-on-surface-variant mt-2">Dernier ajout : Radiologie il y a 2j</p>
+</div>
+<!-- KPI 3 -->
+<div class="kpi-card bg-tertiary-container p-6 rounded-xl shadow-lg shadow-tertiary-container/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-on-tertiary/20 rounded-2xl text-on-tertiary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<h3 class="text-on-tertiary/80 font-label-md mb-1">Alertes Système</h3>
+<span class="font-display-lg text-display-lg text-on-tertiary">2</span>
+<p class="font-caption text-on-tertiary/90 mt-2 font-bold underline cursor-pointer">Voir les détails</p>
+</div>
+</div>
+<!-- User Management Table -->
+<div class="bg-surface-white rounded-xl shadow-sm border border-border-subtle overflow-hidden">
+<div class="p-6 border-b border-border-subtle flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm text-primary">Liste du Personnel</h4>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full border border-border-subtle font-label-md hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filtrer
+                        </button>
+<button class="px-4 py-2 rounded-full border border-border-subtle font-label-md hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Exporter
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle">Nom</th>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle">Email</th>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle">Rôle</th>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle">Service</th>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle">Statut</th>
+<th class="p-4 font-label-md text-on-surface-variant border-b border-border-subtle text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-bold text-[12px]">JD</div>
+<span class="font-bold text-on-surface">Dr. Jean Dupont</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">j.dupont@sehha.ai</td>
+<td class="p-4">
+<span class="px-3 py-1 bg-secondary-container/50 text-on-secondary-container rounded-full font-label-md text-[12px]">Médecin</span>
+</td>
+<td class="p-4 text-on-surface-variant">Cardiologie</td>
+<td class="p-4">
+<div class="relative group/status inline-block">
+<button class="flex items-center gap-2 px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-md text-[12px] cursor-pointer hover:bg-green-200 transition-colors">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                                            Actif
+                                            <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<!-- Mock Status Dropdown -->
+<div class="hidden group-focus-within/status:block absolute top-full left-0 mt-2 w-32 bg-surface-white border border-border-subtle rounded-lg shadow-xl z-20">
+<div class="p-2 hover:bg-surface-container cursor-pointer font-caption">Hors ligne</div>
+<div class="p-2 hover:bg-surface-container cursor-pointer font-caption text-error">Désactivé</div>
+</div>
+</div>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">block</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-ai-gradient-end/20 text-ai-gradient-end flex items-center justify-center font-bold text-[12px]">SL</div>
+<span class="font-bold text-on-surface">Sarah L.</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">s.leclerc@sehha.ai</td>
+<td class="p-4">
+<span class="px-3 py-1 bg-secondary-container/50 text-on-secondary-container rounded-full font-label-md text-[12px]">Infirmier</span>
+</td>
+<td class="p-4 text-on-surface-variant">Urgences</td>
+<td class="p-4">
+<button class="flex items-center gap-2 px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-md text-[12px]">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                        Actif
+                                    </button>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">block</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-outline-variant/30 text-on-surface flex items-center justify-center font-bold text-[12px]">MV</div>
+<span class="font-bold text-on-surface">Marc V.</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">m.vallet@sehha.ai</td>
+<td class="p-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full font-label-md text-[12px]">Admin</span>
+</td>
+<td class="p-4 text-on-surface-variant">IT Support</td>
+<td class="p-4">
+<button class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md text-[12px]">
+<span class="w-1.5 h-1.5 bg-outline-variant rounded-full"></span>
+                                        Hors ligne
+                                    </button>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">block</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-border-subtle bg-surface-container-low/30 flex justify-between items-center font-caption text-on-surface-variant">
+<span>Affichage de 3 sur 142 utilisateurs</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-8 right-8 z-[100] transform translate-y-20 opacity-0 transition-all duration-500 ease-out" id="notification-toast">
+<div class="bg-inverse-surface text-inverse-on-surface p-4 rounded-xl shadow-2xl flex items-center gap-4 border border-outline-variant/20 max-w-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">person_add_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-label-md font-bold text-[14px]">Nouvelle demande d'accès</p>
+<p class="font-caption text-inverse-on-surface/80">Dr. Amine (Radiologie) attend votre approbation.</p>
+</div>
+<button class="p-1 hover:bg-on-surface/10 rounded-full transition-colors" onclick="hideToast()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<script>
+        // Micro-interaction for toast
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const toast = document.getElementById('notification-toast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 1500);
+        });
+
+        function hideToast() {
+            const toast = document.getElementById('notification-toast');
+            toast.classList.add('translate-y-20', 'opacity-0');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        // Table Row Interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'scale(1.002)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

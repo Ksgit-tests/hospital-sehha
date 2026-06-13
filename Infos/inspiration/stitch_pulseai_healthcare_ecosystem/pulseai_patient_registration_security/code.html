@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI - Inscription Sécurisée</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e2d8d2",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-low": "#fcf2eb",
+                        "on-background": "#1f1b17",
+                        "error": "#ba1a1a",
+                        "surface-container": "#f6ece6",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-fixed": "#ffdadb",
+                        "surface-tint": "#006a61",
+                        "outline-variant": "#bcc9c6",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#342f2b",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#89f5e7",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#6d7a77",
+                        "inverse-on-surface": "#f9efe8",
+                        "inverse-primary": "#6bd8cb",
+                        "tertiary": "#b90538",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-variant": "#eae1da",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "surface-container-highest": "#eae1da",
+                        "secondary": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#f0e6e0",
+                        "surface-bright": "#fff8f5",
+                        "background": "#fff8f5",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#00685f",
+                        "primary-container": "#008378",
+                        "tertiary-container": "#dc2c4f",
+                        "on-surface": "#1f1b17",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface": "#fff8f5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-padding-desktop": "48px",
+                        "unit": "8px",
+                        "section-gap": "64px",
+                        "container-padding-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ai-pulse-glow {
+            box-shadow: 0 0 15px rgba(0, 104, 95, 0.2);
+            animation: pulse-border 3s infinite ease-in-out;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(0, 104, 95, 0.3); }
+            50% { border-color: rgba(0, 104, 95, 0.8); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bcc9c6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-white/80 backdrop-blur-xl border-b border-white/20 shadow-sm sticky top-0 z-50 flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4">
+<div class="flex items-center gap-2">
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary">PulseAI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md hidden md:block">Assistance</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<button class="p-2 rounded-full hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-8 md:py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Side Branding & Info -->
+<aside class="lg:col-span-4 space-y-8 sticky top-28">
+<div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-xl group">
+<img alt="Médecin sécurisé" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A professional medical professional in a clean, high-tech clinical setting looking warmly at the camera. The scene is illuminated with soft, natural morning light, creating a calm and reassuring atmosphere. The color palette consists of soft beiges, surgical whites, and professional teals, emphasizing trust and security in a modern medical ecosystem. The background is slightly blurred, focusing on the human connection of healthcare." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1IM6tec3lxKaTT9HV8e79wikFLIBmdGFgCbJnG6TKEGm5b6YkV88N-7AWWAB1zXaFv4ZS-34LKo4tsLP27pbjLr8B_IX0OxXcOoeph9jOPuj5VlTlYlfbUBSAhKPo_Js57kQYtgIy-n-toTiGOkVruge5mqZCDGe7OD4W-PauTcSyUatNE2Z_ep-QO9qXqiafybg0y80fWP9ZSIvdzOVgaSPLs5DucezMu0cUkH7eXTZ8Kt4Dr4h1oO2DWgI3Ap33UM2sHtEMDYI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<h2 class="font-headline-sm text-headline-sm mb-2">Écosystème Médical Sécurisé</h2>
+<p class="font-body-md text-body-md text-white/90">PulseAI protège vos données avec le plus haut niveau de cryptage pour une tranquillité d'esprit totale.</p>
+</div>
+</div>
+<!-- Live Update Card / AI Pulse Widget -->
+<div class="ai-pulse-glow bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm space-y-3">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">État de la sécurité</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Le serveur de stockage HDS est actuellement <span class="text-primary font-bold">En ligne et Sécurisé</span>. Vos données sont chiffrées de bout-en-bout.
+                    </p>
+</div>
+<!-- Stepper Progress -->
+<nav class="space-y-4 pt-4">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">Identité</span>
+</div>
+<div class="ml-4 h-8 w-[2px] bg-primary"></div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">Profil Médical</span>
+</div>
+<div class="ml-4 h-8 w-[2px] bg-primary"></div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary ring-4 ring-primary/20 flex items-center justify-center text-white font-bold">3</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Sécurité</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="lg:col-span-8">
+<div class="glass-panel rounded-3xl p-8 md:p-12 shadow-2xl space-y-12 transition-all duration-500">
+<header class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-4">Sécurisez votre compte</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Vos données de santé sont précieuses. Nous utilisons les standards de sécurité bancaire pour les protéger et garantir votre confidentialité.</p>
+</header>
+<!-- Section 1: Biometric Setup -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="fingerprint">fingerprint</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Accès biométrique</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="relative flex items-center p-6 border-2 border-outline-variant/30 rounded-2xl cursor-pointer hover:bg-white hover:border-primary/40 transition-all duration-300 group">
+<input checked="" class="hidden peer" name="biometric" type="radio"/>
+<div class="absolute inset-0 border-2 border-primary rounded-2xl opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"></div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors" data-icon="face">face</span>
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Face ID</div>
+<div class="text-caption text-on-surface-variant">Reconnaissance faciale rapide</div>
+</div>
+</div>
+</label>
+<label class="relative flex items-center p-6 border-2 border-outline-variant/30 rounded-2xl cursor-pointer hover:bg-white hover:border-primary/40 transition-all duration-300 group">
+<input class="hidden peer" name="biometric" type="radio"/>
+<div class="absolute inset-0 border-2 border-primary rounded-2xl opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"></div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors" data-icon="fingerprint">fingerprint</span>
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Touch ID</div>
+<div class="text-caption text-on-surface-variant">Empreinte digitale sécurisée</div>
+</div>
+</div>
+</label>
+</div>
+<button class="w-full md:w-auto px-8 py-4 bg-primary text-white rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20 group">
+<span class="material-symbols-outlined" data-icon="add_moderator">add_moderator</span>
+                            Activer la biométrie
+                        </button>
+</section>
+<div class="h-[1px] bg-outline-variant/20"></div>
+<!-- Section 2: Password Creation -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="lock_open">lock_open</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mot de passe robuste</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Nouveau mot de passe</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg p-4 transition-all" oninput="updateStrength(this.value)" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+<div class="flex gap-1 h-1.5 mt-2">
+<div class="flex-1 bg-outline-variant/30 rounded-full transition-all duration-300" id="strength-1"></div>
+<div class="flex-1 bg-outline-variant/30 rounded-full transition-all duration-300" id="strength-2"></div>
+<div class="flex-1 bg-outline-variant/30 rounded-full transition-all duration-300" id="strength-3"></div>
+<div class="flex-1 bg-outline-variant/30 rounded-full transition-all duration-300" id="strength-4"></div>
+</div>
+<p class="text-caption text-on-surface-variant italic" id="strength-text">Utilisez au moins 10 caractères avec chiffres et symboles.</p>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Confirmer le mot de passe</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg p-4 transition-all" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<div class="h-[1px] bg-outline-variant/20"></div>
+<!-- Section 3: Consent -->
+<section class="bg-surface-container/30 p-6 rounded-2xl border border-outline-variant/20">
+<label class="flex gap-4 cursor-pointer">
+<div class="pt-0.5">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary/20 transition-all" type="checkbox"/>
+</div>
+<div class="space-y-1">
+<p class="font-body-md text-body-md text-on-surface">
+                                    J'accepte que mes données soient traitées conformément à la <a class="text-primary underline font-bold decoration-primary/30 hover:decoration-primary" href="#">politique de confidentialité HDS</a> (Hébergeur de Données de Santé).
+                                </p>
+<p class="text-caption text-on-surface-variant">PulseAI est certifié conforme au RGPD et aux normes de sécurité médicale ISO 27001.</p>
+</div>
+</label>
+</section>
+<!-- Footer Actions -->
+<footer class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6">
+<button class="w-full md:w-auto px-6 py-3 text-on-surface-variant font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                            Retour
+                        </button>
+<button class="w-full md:w-auto px-10 py-4 bg-gradient-to-r from-primary to-[#0d9488] text-white font-bold rounded-xl shadow-lg shadow-primary/25 hover:scale-[1.02] hover:shadow-primary/40 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+                            Terminer l'inscription
+                            <span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+</button>
+</footer>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function updateStrength(value) {
+            const s1 = document.getElementById('strength-1');
+            const s2 = document.getElementById('strength-2');
+            const s3 = document.getElementById('strength-3');
+            const s4 = document.getElementById('strength-4');
+            const text = document.getElementById('strength-text');
+
+            // Reset
+            [s1, s2, s3, s4].forEach(s => s.className = 'flex-1 bg-outline-variant/30 rounded-full transition-all duration-300');
+            
+            let strength = 0;
+            if (value.length > 5) strength++;
+            if (value.length > 8) strength++;
+            if (/[0-9]/.test(value)) strength++;
+            if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+            if (strength >= 1) {
+                s1.classList.remove('bg-outline-variant/30');
+                s1.classList.add('bg-error');
+                text.innerText = "Faible - Ajoutez plus de caractères.";
+            }
+            if (strength >= 2) {
+                s2.classList.remove('bg-outline-variant/30');
+                s2.classList.add('bg-tertiary-container');
+                text.innerText = "Moyen - Mélangez lettres et chiffres.";
+            }
+            if (strength >= 3) {
+                s3.classList.remove('bg-outline-variant/30');
+                s3.classList.add('bg-primary-container');
+                text.innerText = "Fort - Très bon niveau de sécurité.";
+            }
+            if (strength >= 4) {
+                s4.classList.remove('bg-outline-variant/30');
+                s4.classList.add('bg-primary');
+                text.innerText = "Excellent - Sécurité maximale atteinte.";
+            }
+            if (value.length === 0) {
+                text.innerText = "Utilisez au moins 10 caractères avec chiffres et symboles.";
+            }
+        }
+    </script>
+</body></html>

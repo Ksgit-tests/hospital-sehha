@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI | Staff Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6bd8cb",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#1f1b17",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-dim": "#e2d8d2",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary-container": "#f4fffc",
+                    "on-primary-fixed-variant": "#005049",
+                    "outline": "#6d7a77",
+                    "surface": "#fff8f5",
+                    "secondary": "#565e74",
+                    "secondary-fixed": "#dae2fd",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container": "#f6ece6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "surface-bright": "#fff8f5",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f9efe8",
+                    "surface-container-low": "#fcf2eb",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#dc2c4f",
+                    "surface-container-highest": "#eae1da",
+                    "primary-fixed": "#89f5e7",
+                    "background": "#fff8f5",
+                    "primary": "#00685f",
+                    "outline-variant": "#bcc9c6",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1f1b17",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "surface-variant": "#eae1da",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "secondary-container": "#dae2fd",
+                    "on-tertiary-fixed": "#40000d",
+                    "surface-container-high": "#f0e6e0",
+                    "tertiary": "#b90538",
+                    "inverse-surface": "#342f2b",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-container": "#008378",
+                    "on-secondary-container": "#5c647a",
+                    "surface-tint": "#006a61"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "64px",
+                    "container-padding-mobile": "20px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "48px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-header {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 248, 245, 0.8);
+        }
+        .staff-card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 104, 95, 0.05);
+        }
+        .ai-pulse-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { border-color: rgba(0, 104, 95, 0.1); box-shadow: 0 0 0px rgba(0, 104, 95, 0); }
+            50% { border-color: rgba(0, 104, 95, 0.4); box-shadow: 0 0 15px rgba(0, 104, 95, 0.1); }
+        }
+        .slide-over {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-over.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low border-r border-outline-variant/10 h-screen sticky left-0 w-72 hidden lg:flex flex-col flex-col gap-unit p-gutter z-40">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pulse_alert</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-extrabold text-primary">PulseAI</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Intelligence Suite</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Command Center
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-semibold hover:translate-x-1 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group_add</span>
+                    Staff Management
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Patient Queue
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+                    Consultations
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+                    Health Summary
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-all duration-200 rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">psychiatry</span>
+                    AI Triage
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-6 border-t border-outline-variant/20">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-semibold flex items-center justify-center gap-2 mb-4 active:scale-[0.98] transition-transform" onclick="toggleModal()">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Add Doctor
+                </button>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Sign Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 flex flex-col">
+<!-- TopAppBar -->
+<header class="glass-header border-b border-outline-variant/20 h-16 w-full flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop sticky top-0 z-30 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Staff Management</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container px-4 py-2 rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-64" placeholder="Search medical staff..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-primary-container/10 transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female hospital administrator in her late 40s, wearing a modern navy blue blazer. She has a confident and welcoming expression, set against a blurred background of a clean, high-tech hospital corridor with soft teal and warm white lighting. The image conveys a sense of expertise, leadership, and modern healthcare management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByUwx5IS2ovYTH3C-EM1iUkoQWoZAHFNc1bWXBoBbvR19upbfp9UfgXJ_hpInkl5xn0lMexCs3dmP-IUcoXZQFDCb-vxI8KkNuy6QfnE_l_MceErhsA_S77Pl7q_EaJUIN_CWWy8QUopDqgimGGZozq-2c-1VLt5CSuMct-M6-gRDOUCB_Mr2L1hMiisSYzAQ6XP_4ZJTs8Gh5dS-_fl5ZoNG5lX_iGfV3uM-Mctipub0CBMxsv7PVNZtS8NwJZm7SqgS64Qclpls"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-container-padding-mobile md:p-container-padding-desktop flex flex-col gap-section-gap max-w-[1440px] mx-auto w-full">
+<!-- Metrics Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest p-gutter rounded-3xl staff-card-shadow border border-outline-variant/10 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-container/10 rounded-2xl">
+<span class="material-symbols-outlined text-primary text-[32px]">groups</span>
+</div>
+<span class="text-primary font-semibold text-label-md bg-primary-fixed/20 px-3 py-1 rounded-full">+12%</span>
+</div>
+<div class="mt-8">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Total Medical Staff</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">428</h3>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest p-gutter rounded-3xl staff-card-shadow border border-outline-variant/10 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-container/30 rounded-2xl">
+<span class="material-symbols-outlined text-secondary text-[32px]">medical_mask</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                Live Now
+                            </div>
+</div>
+<div class="mt-8">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">On-call Doctors</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">54</h3>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-lowest p-gutter rounded-3xl staff-card-shadow border border-outline-variant/10 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 ai-pulse-glow">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-tertiary-container/10 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary text-[32px]">verified_user</span>
+</div>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-caption font-semibold">Action Required</span>
+</div>
+<div class="mt-8">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Verification Pending</p>
+<h3 class="text-display-lg font-display-lg text-tertiary mt-1">09</h3>
+</div>
+</div>
+</section>
+<!-- Directory Table Section -->
+<section class="bg-surface-container-lowest rounded-[32px] staff-card-shadow border border-outline-variant/10 overflow-hidden">
+<div class="p-8 border-b border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Staff Directory</h3>
+<p class="text-on-surface-variant font-body-md">Manage and monitor all active medical personnel across departments.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors text-label-md font-semibold">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                                Filter
+                            </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors text-label-md font-semibold">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                                Export
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<tr>
+<th class="px-8 py-5 font-semibold">Practitioner</th>
+<th class="px-8 py-5 font-semibold">Specialization</th>
+<th class="px-8 py-5 font-semibold">Department</th>
+<th class="px-8 py-5 font-semibold">Status</th>
+<th class="px-8 py-5 font-semibold">Shift</th>
+<th class="px-8 py-5 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed overflow-hidden">
+<img alt="Doctor" class="w-full h-full object-cover" data-alt="A close-up professional portrait of a male doctor in his mid-30s with a warm, empathetic smile. He is wearing a clean white lab coat and a stethoscope around his neck. The lighting is soft and natural, emphasizing a trustworthy and professional medical persona. The background is a clean, minimalist medical office with soft tones of teal and ivory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOM3Mtp3P6XF_7fCdTsitu54gBbuqpq_fuZ4wb12Zm2blpkXaXnjHga0tzYew3RuO8W1QE14-n2X-QPUeVMlvz0YvREBR1vmqVlmX_jNyHMpeGRhcLWVF_tL217ZH2ZtZKguSlPSNqxrxIN96WbltaDYRJCSNB0TNGVdS7bcAI3HHkInARkI_YLmLVt7XmOMYaX0b1aatFE50gVkWcYJRF33FoxvKkCZ_oKpf3ttS0jziQcBTlnmpPqe-fcToEqHeUB_0jkRETdB4"/>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Dr. Julian Sterling</p>
+<p class="text-caption text-on-surface-variant">ID: PS-20941</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">Cardiology</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-caption font-medium">Critical Care</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-md font-semibold">Active</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">08:00 - 16:00</p>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed overflow-hidden">
+<img alt="Doctor" class="w-full h-full object-cover" data-alt="A professional medical headshot of a female doctor in her late 20s. She has a bright, approachable look, wearing a stethoscope and a light blue clinical uniform. The image uses soft-focus lighting to create a clean, modern healthcare aesthetic with an emphasis on clarity and professionalism. The background is a brightly lit, high-end hospital environment with soft emerald accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwqBWruHT6hSh969eB8RH5eKmcZuUDIUWwIF1ki60kK8Ejq2h9FSuVfKP5JpZE6Fhlf0Ey7wvOHdb7HMVh7bOqEVfOXq4xZU1cz1KO3LNB6ZAYI3V0Sf9ccahhQ3Cc_xI_WruYrw5K3LNY3SR58460KctSgHnHsldrmsgpqlVWnPwqBe6YUTftx7YsEaHrn6_amuFnESMUAaZ_rXN8uiVpVx_8xEPjUSATQGSo_jYV7Sif6BTfs6MB2blM3iP7ODqFBCO7wh6nR8Y"/>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Dr. Elena Rodriguez</p>
+<p class="text-caption text-on-surface-variant">ID: PS-20945</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">Neurology</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-caption font-medium">Outpatient</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-md font-semibold">On Break</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">14:00 - 22:00</p>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed overflow-hidden">
+<img alt="Doctor" class="w-full h-full object-cover" data-alt="A portrait of a male doctor in his 50s, projecting an aura of calm authority and deep experience. He is wearing silver-rimmed glasses and a tailored white medical coat. The portrait is captured in high-key lighting, emphasizing a clean and compassionate clinical atmosphere. The background features subtle textures of a modern medical research center with warm, earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzs8uBmx_iHC68bafctFda-Y_Vm7F9cesRZhXbrZTNuwyjwI_YHjXiLwhWtDreLLlxoDo7p9ctokOMdEkmsSuX4Pmxv7_VWol6oaKAyiYnM8y0FDyStwsPC5_A_a9wT9xAlbndkVFUDU-c7lSPH4wLo9mLrJkuMt-7ovxoskz1K57Mus99tmViW2PUd85Kyt8xHOWjcvsg2EFdEv3Cis5-ZhMmLbqBYBwESkfa1VAvvOen4gzmKFc_j8vjfshbq_FdzzGoUfBCGcg"/>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Dr. Marcus Thorne</p>
+<p class="text-caption text-on-surface-variant">ID: PS-20982</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">Oncology</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-caption font-medium">Surgery</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-label-md font-semibold">Emergency</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-body-md text-on-surface">22:00 - 06:00</p>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-outline-variant/10 flex justify-between items-center bg-surface-container-lowest">
+<p class="text-caption text-on-surface-variant font-medium">Showing 1-10 of 428 practitioners</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-xl border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold">1</button>
+<button class="w-10 h-10 rounded-xl border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 rounded-xl border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">3</button>
+<button class="w-10 h-10 rounded-xl border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Onboarding Slide-over Modal -->
+<div class="fixed inset-0 z-50 pointer-events-none overflow-hidden" id="onboardingModal">
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none" id="modalOverlay" onclick="toggleModal()"></div>
+<div class="absolute right-0 top-0 h-screen w-full max-w-md bg-surface slide-over pointer-events-auto shadow-2xl flex flex-col border-l border-outline-variant/20" id="modalPanel">
+<div class="p-8 border-b border-outline-variant/20 flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Onboard Medical Staff</h3>
+<p class="text-on-surface-variant text-body-md mt-1">Initiate credentials verification</p>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center" onclick="toggleModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 p-8 overflow-y-auto space-y-gutter">
+<!-- Multi-step Form Simulation -->
+<div class="space-y-4">
+<label class="block text-label-md font-bold text-on-surface uppercase tracking-wider">Professional Profile</label>
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-1">
+<label class="text-caption font-semibold mb-2 block">First Name</label>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3" placeholder="Enter name" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="text-caption font-semibold mb-2 block">Last Name</label>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3" placeholder="Enter surname" type="text"/>
+</div>
+</div>
+<div class="w-full">
+<label class="text-caption font-semibold mb-2 block">Medical License Number</label>
+<input class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3" placeholder="MLN-000-0000" type="text"/>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-label-md font-bold text-on-surface uppercase tracking-wider">Specialization &amp; Dept.</label>
+<div class="w-full">
+<label class="text-caption font-semibold mb-2 block">Primary Specialization</label>
+<select class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3">
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Pediatrics</option>
+<option>Radiology</option>
+</select>
+</div>
+<div class="w-full">
+<label class="text-caption font-semibold mb-2 block">Department Assignment</label>
+<select class="w-full bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl px-4 py-3">
+<option>Critical Care (ICU)</option>
+<option>Outpatient Services</option>
+<option>Emergency Response</option>
+</select>
+</div>
+</div>
+<div class="p-6 bg-primary-container/10 border border-primary-container/20 rounded-2xl">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<div>
+<p class="font-semibold text-primary">AI Verification Pre-check</p>
+<p class="text-caption text-on-surface-variant mt-1">PulseAI will automatically cross-reference credentials with national medical boards once submitted.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container border-t border-outline-variant/20">
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-2xl flex items-center justify-center gap-2 hover:shadow-lg transition-shadow active:scale-[0.98]">
+                    Send Invite &amp; Start Verification
+                    <span class="material-symbols-outlined">send</span>
+</button>
+<p class="text-center mt-4 text-caption text-on-surface-variant">Practitioner will receive a secure onboarding link via email.</p>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-caption font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group_add</span>
+<span class="text-caption font-bold">Staff</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-caption font-medium">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-caption font-medium">Profile</span>
+</a>
+</nav>
+<script>
+        function toggleModal() {
+            const modal = document.getElementById('onboardingModal');
+            const panel = document.getElementById('modalPanel');
+            const overlay = document.getElementById('modalOverlay');
+            
+            if (panel.classList.contains('active')) {
+                panel.classList.remove('active');
+                overlay.classList.add('opacity-0');
+                overlay.classList.add('pointer-events-none');
+                setTimeout(() => modal.classList.add('pointer-events-none'), 400);
+            } else {
+                modal.classList.remove('pointer-events-none');
+                panel.classList.add('active');
+                overlay.classList.remove('opacity-0');
+                overlay.classList.remove('pointer-events-none');
+            }
+        }
+    </script>
+</body></html>

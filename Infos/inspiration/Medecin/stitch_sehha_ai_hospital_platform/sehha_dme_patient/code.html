@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sehha AI - Dossier Médical Électronique</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#8e0028",
+                    "on-background": "#1d1b1a",
+                    "background": "#fff8f5",
+                    "outline-variant": "#bec9c6",
+                    "on-surface-variant": "#3e4947",
+                    "text-primary": "#1f1b17",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "surface-container-highest": "#e8e1de",
+                    "on-secondary-fixed-variant": "#3e465b",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#920029",
+                    "surface-container": "#f3ecea",
+                    "on-tertiary-fixed": "#40000d",
+                    "on-primary-container": "#93e4d8",
+                    "surface-dim": "#dfd9d6",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant-1": "#f6ece6",
+                    "outline": "#6e7977",
+                    "text-secondary": "#3d4947",
+                    "ai-gradient-end": "#008378",
+                    "inverse-primary": "#85d5c9",
+                    "inverse-on-surface": "#f6efec",
+                    "on-primary": "#ffffff",
+                    "ai-gradient-start": "#00685f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e8e1de",
+                    "surface-white": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "primary": "#004e47",
+                    "on-surface": "#1d1b1a",
+                    "border-subtle": "#eae1da",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-variant-2": "#f0e6e0",
+                    "error-container": "#ffdad6",
+                    "surface": "#fff8f5",
+                    "primary-fixed-dim": "#85d5c9",
+                    "surface-tint": "#066a61",
+                    "surface-container-high": "#ede7e4",
+                    "secondary-container": "#d7dff9",
+                    "primary-container": "#00685f",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdadb",
+                    "tertiary-container": "#b90538",
+                    "secondary-fixed": "#dae2fc",
+                    "primary-fixed": "#a1f1e5",
+                    "secondary": "#565e74",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#33302e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f9f2ef",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fff8f5",
+                    "on-primary-fixed": "#00201d",
+                    "on-secondary-container": "#5a6278",
+                    "error-red": "#ba1a1a",
+                    "on-tertiary-container": "#ffc7ca"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter-tablet": "20px",
+                    "margin-tablet": "32px",
+                    "gutter-desktop": "24px",
+                    "card-gap": "24px",
+                    "margin-mobile": "20px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gauge-track {
+            background: #f0e6e0;
+            height: 8px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gauge-bar {
+            height: 100%;
+            transition: width 1s ease-out;
+        }
+        .safe-zone {
+            position: absolute;
+            height: 100%;
+            background: rgba(0, 78, 71, 0.1);
+            border-left: 1px dashed rgba(0, 78, 71, 0.3);
+            border-right: 1px dashed rgba(0, 78, 71, 0.3);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-black/70 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-gutter-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-4">
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Sehha AI</span>
+<nav class="hidden md:flex gap-6 ml-8">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary" href="#">Patients</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:bg-surface-container/50 transition-colors px-2 py-1 rounded" href="#">Calendrier</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:bg-surface-container/50 transition-colors px-2 py-1 rounded" href="#">Ressources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container rounded-full px-4 py-2 items-center gap-2 w-64">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-full" placeholder="Rechercher un dossier..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container/50 p-2 rounded-full transition-colors">notifications</button>
+<div class="flex items-center gap-2 hover:bg-surface-container/50 p-1 pr-3 rounded-full cursor-pointer transition-colors">
+<img alt="Dr. Sehha" class="w-8 h-8 rounded-full object-cover" data-alt="A professional close-up portrait of a doctor in their late 40s, wearing a white medical coat and a stethoscope. The background is a brightly lit, modern hospital office with warm, soft tones and high-key lighting. The doctor has a friendly and trustworthy expression, emphasizing the brand's humanizing innovation narrative. The photography style is clean, corporate modern, and highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZxsXAPCaNgaOM6pNX3y3kJrlnFsM4Fd649i3ZV4vNg3SjDDtvkHQD0DhWuBPfr-O5ci52FBL4aVzb4_2Fq5DGDvrSoe5AuXuDDWX9lkZZNwYUKMi9bg6GAdjg0cs1eNTR0EXkiIAUI1ziGQEANJcnNOkL6wg6bE07Ifwcn1sUHwiuMxVP2nzW4JRJivFY0hogLpElCDkYuRITr2TiNsUIIW-8t30cCSIstv57WRrYA5dZENVnwa7aF_JcAzqqIarR6TcIOI4A16_y"/>
+<span class="text-label-md font-label-md hidden md:block">Dr. Sehha</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-64 flex-col bg-surface-container-low border-r border-outline-variant/30 p-6 pt-24 gap-4">
+<div class="mb-6 px-2">
+<h3 class="text-label-md font-label-md text-outline uppercase tracking-wider">Navigation</h3>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-xl translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="text-label-md font-label-md">Rendez-vous</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-md font-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full flex items-center justify-center gap-2 bg-tertiary-container text-white py-4 rounded-xl font-bold shadow-lg hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+                SOS Urgence
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 mt-4 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-20 md:pb-8 px-gutter-mobile md:px-margin-desktop">
+<!-- Identity Header Card -->
+<section class="mb-card-gap">
+<div class="bg-surface-white p-6 md:p-8 rounded-xl shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] border border-border-subtle flex flex-col md:flex-row md:items-center justify-between gap-6 transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-6">
+<div class="relative">
+<img alt="Sophie Laurent" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-4 border-primary/10" data-alt="A cinematic portrait of a woman in her 30s with a calm and serene expression. The lighting is soft and warm, reflecting a light-mode aesthetic with creamy beige tones. The background is slightly out of focus, showing a clean, modern apartment interior. The photography style is professional and empathetic, aligning with the trustworthy healthcare brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACFohZumxZv6xEMCp1a53UufWhOBzbSGuTFdu6VFGGdk6nNMh6c9Ec7MfkGcLrzzAiUofor4wSy7uATg2tgJVlS6kwAzr2NJiEWxWFHT2Pc0K-vAQZoLd6j59POu0hlzqrJ1Lpx392kqG9dVVJC4SKCAXevWt4JTQGRQyZU4RVUiBEbhnjYfnAyTUcXtZG4tRqyLbmnwPRhAur_vcftGYslXtV-bNG2NM7iktOzitJTGAmhba38u1HjHXctxKqtSuPExBQoriFukGk"/>
+<span class="absolute bottom-1 right-1 bg-green-500 w-5 h-5 rounded-full border-4 border-white"></span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary">Sophie Laurent</h1>
+<div class="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span> 34 ans
+                            </span>
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">bloodtype</span> A+ (Positif)
+                            </span>
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">verified_user</span> CNAM - Couverture Totale
+                            </span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 md:flex-none px-6 py-3 rounded-full border border-primary text-primary font-bold hover:bg-primary/5 transition-colors">Modifier Profil</button>
+<button class="flex-1 md:flex-none px-6 py-3 rounded-full bg-gradient-to-r from-ai-gradient-start to-ai-gradient-end text-white font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span> Assistant IA
+                    </button>
+</div>
+</div>
+</section>
+<!-- Critical Alerts (Red Section) -->
+<section class="mb-card-gap">
+<div class="bg-error-container border-l-8 border-error p-6 rounded-xl flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 text-error font-bold mb-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-label-md uppercase tracking-wider">Allergies Critiques</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-white/60 text-error px-3 py-1 rounded-full text-label-md font-bold">Pénicilline</span>
+<span class="bg-white/60 text-error px-3 py-1 rounded-full text-label-md font-bold">Arachides (Sévère)</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 text-error font-bold mb-3">
+<span class="material-symbols-outlined">vital_signs</span>
+<span class="text-label-md uppercase tracking-wider">Affections Chroniques</span>
+</div>
+<ul class="text-body-md text-on-error-container list-disc list-inside space-y-1">
+<li>Asthme modéré (traitement de fond)</li>
+<li>Hyperthyroïdie diagnostiquée en 2021</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Medical Summary Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-card-gap">
+<!-- Historique -->
+<div class="bg-surface-white p-6 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined">history</span>
+<h2 class="text-label-md font-bold uppercase">Historique</h2>
+</div>
+<div class="space-y-4 flex-1">
+<div class="border-l-2 border-outline-variant pl-3">
+<p class="text-caption text-outline">Octobre 2023</p>
+<p class="text-body-md font-medium">Bronchite aiguë</p>
+</div>
+<div class="border-l-2 border-outline-variant pl-3">
+<p class="text-caption text-outline">Mai 2023</p>
+<p class="text-body-md font-medium">Bilan annuel complet</p>
+</div>
+<div class="border-l-2 border-outline-variant pl-3 opacity-60">
+<p class="text-caption text-outline">Janvier 2022</p>
+<p class="text-body-md font-medium">Fracture radius gauche</p>
+</div>
+</div>
+</div>
+<!-- Traitements -->
+<div class="bg-surface-white p-6 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined">pill</span>
+<h2 class="text-label-md font-bold uppercase">Traitements</h2>
+</div>
+<div class="space-y-3 flex-1">
+<div class="p-3 bg-surface-variant-1 rounded-lg">
+<p class="text-body-md font-bold text-primary">Ventoline 100µg</p>
+<p class="text-caption">2 bouffées si besoin</p>
+</div>
+<div class="p-3 bg-surface-variant-1 rounded-lg">
+<p class="text-body-md font-bold text-primary">Levothyrox 50µg</p>
+<p class="text-caption">1 comprimé à jeun</p>
+</div>
+</div>
+</div>
+<!-- Chirurgies -->
+<div class="bg-surface-white p-6 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined">content_cut</span>
+<h2 class="text-label-md font-bold uppercase">Chirurgies</h2>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<p class="text-body-md font-medium">Appendicectomie</p>
+<p class="text-caption text-outline">Hôpital Central, 2015</p>
+</div>
+<div>
+<p class="text-body-md font-medium">Extraction dents de sagesse</p>
+<p class="text-caption text-outline">Clinique du Parc, 2012</p>
+</div>
+</div>
+</div>
+<!-- Dernières Constantes -->
+<div class="bg-surface-white p-6 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+<h2 class="text-label-md font-bold uppercase">Dernières Constantes</h2>
+</div>
+<div class="grid grid-cols-2 gap-4 flex-1">
+<div class="text-center p-2">
+<p class="text-caption text-outline">Poids</p>
+<p class="text-headline-sm font-bold text-primary">62<span class="text-body-md font-normal ml-1">kg</span></p>
+</div>
+<div class="text-center p-2">
+<p class="text-caption text-outline">Taille</p>
+<p class="text-headline-sm font-bold text-primary">168<span class="text-body-md font-normal ml-1">cm</span></p>
+</div>
+<div class="text-center p-2">
+<p class="text-caption text-outline">IMC</p>
+<p class="text-headline-sm font-bold text-primary">21.9</p>
+</div>
+<div class="text-center p-2">
+<p class="text-caption text-outline">Temp.</p>
+<p class="text-headline-sm font-bold text-primary">36.7<span class="text-body-md font-normal ml-1">°C</span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Gauges Section -->
+<section class="mb-section-gap">
+<div class="bg-surface-white p-8 rounded-xl shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] border border-border-subtle">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-headline-sm font-headline-sm text-primary">Suivi Biomtrique Actuel</h2>
+<span class="text-caption text-outline italic">Dernière mise à jour : il y a 15 minutes</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+<!-- Gauge Item: Systolic -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<label class="text-label-md font-bold text-on-surface-variant uppercase tracking-wide">Pression Systolique</label>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-sm font-bold text-primary">118</span>
+<span class="text-caption text-outline">mmHg</span>
+</div>
+</div>
+<div class="gauge-track">
+<div class="safe-zone" style="left: 30%; width: 40%;"></div>
+<div class="gauge-bar bg-primary" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline px-1">
+<span>Bas</span>
+<span class="font-bold text-primary">Normal (90-140)</span>
+<span>Haut</span>
+</div>
+</div>
+<!-- Gauge Item: Heart Rate -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<label class="text-label-md font-bold text-on-surface-variant uppercase tracking-wide">Fréquence Cardiaque</label>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-sm font-bold text-primary">72</span>
+<span class="text-caption text-outline">bpm</span>
+</div>
+</div>
+<div class="gauge-track">
+<div class="safe-zone" style="left: 20%; width: 50%;"></div>
+<div class="gauge-bar bg-primary" style="width: 42%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline px-1">
+<span>Bas</span>
+<span class="font-bold text-primary">Normal (60-100)</span>
+<span>Haut</span>
+</div>
+</div>
+<!-- Gauge Item: SpO2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<label class="text-label-md font-bold text-on-surface-variant uppercase tracking-wide">Saturation SpO2</label>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-sm font-bold text-primary">98</span>
+<span class="text-caption text-outline">%</span>
+</div>
+</div>
+<div class="gauge-track">
+<div class="safe-zone" style="left: 70%; width: 30%;"></div>
+<div class="gauge-bar bg-primary" style="width: 90%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline px-1">
+<span>Critique</span>
+<span class="font-bold text-primary">Normal (95-100)</span>
+<span>Optimal</span>
+</div>
+</div>
+<!-- Gauge Item: Glucose -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<label class="text-label-md font-bold text-on-surface-variant uppercase tracking-wide">Glucose (à jeun)</label>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-sm font-bold text-tertiary">1.12</span>
+<span class="text-caption text-outline">g/L</span>
+</div>
+</div>
+<div class="gauge-track">
+<div class="safe-zone" style="left: 25%; width: 45%;"></div>
+<div class="gauge-bar bg-tertiary" style="width: 78%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline px-1">
+<span>Bas</span>
+<span class="font-bold text-primary">Normal (0.7-1.1)</span>
+<span>Limite</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Mobile & Desktop Floating) -->
+<div class="fixed bottom-0 md:bottom-8 left-0 w-full z-40 px-gutter-mobile md:px-0">
+<div class="max-w-4xl mx-auto bg-surface/90 backdrop-blur-xl border border-outline-variant/30 md:rounded-full shadow-2xl p-3 flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 pl-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="text-label-md font-bold text-primary hidden sm:block">Actions Médicales</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined md:hidden bg-surface-container p-3 rounded-full">print</button>
+<button class="hidden md:flex items-center gap-2 px-5 py-3 text-on-surface-variant hover:bg-surface-container rounded-full transition-all text-label-md font-bold">
+<span class="material-symbols-outlined">print</span> Imprimer
+                </button>
+<button class="flex-1 md:flex-none items-center gap-2 px-6 py-3 bg-surface-white border border-primary text-primary hover:bg-primary/5 rounded-full transition-all text-label-md font-bold flex justify-center">
+<span class="material-symbols-outlined">description</span> Prescrire
+                </button>
+<button class="flex-1 md:flex-none items-center gap-2 px-6 py-3 bg-primary text-white hover:shadow-xl rounded-full transition-all text-label-md font-bold flex justify-center whitespace-nowrap">
+<span class="material-symbols-outlined">add_circle</span> Nouvelle Consultation
+                </button>
+</div>
+</div>
+</div>
+<!-- Mobile BottomNavBar (Immutable shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface border-t border-outline-variant/30">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-highest/20 transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-2 scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="text-label-md font-label-md">Triage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-highest/20 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-highest/20 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for Gauges
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.gauge-bar');
+            bars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

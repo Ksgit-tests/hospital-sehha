@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseAI | Doctor Overview Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(86, 94, 116, 0.15);
+        }
+        .ai-pulse-glow {
+            box-shadow: 0 0 0 0 rgba(0, 104, 95, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 104, 95, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 104, 95, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 104, 95, 0); }
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, #00685f 0%, #008378 100%);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f5;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#005049",
+                      "secondary-fixed": "#dae2fd",
+                      "on-primary-fixed": "#00201d",
+                      "on-tertiary-container": "#fffbff",
+                      "surface-container-high": "#f0e6e0",
+                      "on-primary-container": "#f4fffc",
+                      "background": "#fff8f5",
+                      "on-surface-variant": "#3d4947",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "tertiary-fixed": "#ffdadb",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#eae1da",
+                      "primary-fixed": "#89f5e7",
+                      "tertiary-container": "#dc2c4f",
+                      "tertiary": "#b90538",
+                      "surface-bright": "#fff8f5",
+                      "on-secondary-container": "#5c647a",
+                      "on-error-container": "#93000a",
+                      "primary": "#00685f",
+                      "on-error": "#ffffff",
+                      "surface-container": "#f6ece6",
+                      "tertiary-fixed-dim": "#ffb2b7",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-primary": "#ffffff",
+                      "surface-container-low": "#fcf2eb",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#92002a",
+                      "on-tertiary-fixed": "#40000d",
+                      "surface-tint": "#006a61",
+                      "outline-variant": "#bcc9c6",
+                      "outline": "#6d7a77",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#fff8f5",
+                      "secondary-container": "#dae2fd",
+                      "inverse-on-surface": "#f9efe8",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-container-highest": "#eae1da",
+                      "on-background": "#1f1b17",
+                      "inverse-primary": "#6bd8cb",
+                      "on-surface": "#1f1b17",
+                      "inverse-surface": "#342f2b",
+                      "surface-dim": "#e2d8d2",
+                      "secondary": "#565e74",
+                      "primary-container": "#008378"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-desktop": "48px",
+                      "unit": "8px",
+                      "section-gap": "64px",
+                      "container-padding-mobile": "20px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "caption": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-72 fixed left-0 top-0 hidden lg:flex flex-col bg-surface-container-low/90 dark:bg-surface-container-highest/90 backdrop-blur-2xl border-r border-white/10 dark:border-outline-variant/10 shadow-xl z-50 py-8 gap-2">
+<div class="px-8 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pulse_alert</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-on-surface">PulseAI</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Intelligence Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 mx-4 transition-all duration-300 hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-md text-label-md">Patient Records</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">travel_explore</span>
+<span class="font-label-md text-label-md">Department Finder</span>
+</a>
+</nav>
+<div class="px-4 mt-auto mb-6">
+<button class="w-full py-4 gradient-primary text-white rounded-2xl font-label-md text-label-md shadow-lg flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                New Consultation
+            </button>
+</div>
+<div class="border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-4 hover:bg-surface-container-high transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<main class="lg:ml-72 min-h-screen relative">
+<!-- TopNavBar (Authority Source: JSON) -->
+<header class="bg-white/80 backdrop-blur-xl sticky top-0 z-40 border-b border-white/20 shadow-sm flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 md:w-96 focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md" placeholder="Search patients, vitals..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-secondary-container px-4 py-2 rounded-full cursor-pointer hover:bg-secondary-container/80 transition-all">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]">local_hospital</span>
+<span class="font-label-md text-label-md text-on-secondary-container">Hospital Switcher</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-primary-container/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary-container/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Medical Profile" class="w-full h-full object-cover" data-alt="A close-up professional headshot of a young doctor with a warm smile, wearing a white coat and a stethoscope around their neck. The lighting is soft and natural, coming from a large window in a clean, modern medical facility. The background is a slightly blurred hallway with minimalist decor in warm sand and white tones, matching a professional and empathetic healthcare brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAkxSX1CQvuRKQgxH41nDkhb4tFEwZMnrMF9mqNQq4tGWxJQEnFdRkBAW3k-hvNOOCTcnfwtv-9HlNbdo-sLVXoNTNVUqJQShknQW---EgGBAuq_R9Ew9V8cma-qGAwIx3GNwsSEb4KJQulRuA2YCvbWNG4EonqzU0S4JfXZryqTUbaRsXJTnRKOuxbIOonxhFWKDMcn0vdyeXv2SR5g_HtakxB7HLcVP--HUVlpEOgabUZMJY_w8MsCKgp2cJCf6fj6Ok3uL3LN4"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="px-container-padding-mobile md:px-container-padding-desktop py-8 md:py-12 space-y-section-gap">
+<!-- Greeting & KPI Grid -->
+<section class="space-y-8">
+<div class="max-w-3xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Good morning, Dr. Amine.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">You have 12 appointments today. Your first patient is arriving in 8 minutes.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- KPI Cards -->
+<div class="glass-card p-6 rounded-3xl group hover:-translate-y-1 transition-transform cursor-default">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-xl">groups</span>
+<span class="text-on-surface-variant font-label-md text-label-md">+4%</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Patients</p>
+<h3 class="font-headline-sm text-headline-sm mt-1">1,248</h3>
+</div>
+<div class="glass-card p-6 rounded-3xl group hover:-translate-y-1 transition-transform cursor-default ring-2 ring-tertiary/20">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary-container/20 rounded-xl">emergency</span>
+<span class="bg-tertiary text-white px-2 py-0.5 rounded-full font-label-md text-[10px] uppercase tracking-wider font-bold">High</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Emergencies</p>
+<h3 class="font-headline-sm text-headline-sm mt-1 text-tertiary">03</h3>
+</div>
+<div class="glass-card p-6 rounded-3xl group hover:-translate-y-1 transition-transform cursor-default">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container/30 rounded-xl">sentiment_very_satisfied</span>
+<span class="text-primary font-label-md text-label-md">Excellent</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Patient Satisfaction</p>
+<h3 class="font-headline-sm text-headline-sm mt-1">98%</h3>
+</div>
+<div class="glass-card p-6 rounded-3xl group hover:-translate-y-1 transition-transform cursor-default">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-xl">schedule</span>
+<span class="text-on-surface-variant font-label-md text-label-md">-2m</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Avg. Waiting Time</p>
+<h3 class="font-headline-sm text-headline-sm mt-1">12 min</h3>
+</div>
+</div>
+</section>
+<!-- Main Interactive Bento Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Patient Queue Card (Left/Center) -->
+<div class="xl:col-span-8 glass-card rounded-[32px] overflow-hidden flex flex-col">
+<div class="p-8 border-b border-outline-variant/10 flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Patient Queue</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Prioritized by AI Triage</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-high rounded-full font-label-md text-label-md">Filter</button>
+<button class="px-4 py-2 bg-primary text-white rounded-full font-label-md text-label-md">View All</button>
+</div>
+</div>
+<div class="p-8 space-y-6">
+<!-- Patient Item 1 -->
+<div class="flex items-center gap-6 p-4 rounded-2xl hover:bg-surface-container-low transition-colors group">
+<div class="relative">
+<img alt="Sarah Connor" class="w-16 h-16 rounded-2xl object-cover" data-alt="A highly detailed close-up portrait of a woman in her late 30s with a thoughtful expression, looking slightly off-camera. The lighting is warm and cinematic, emphasizing texture and clarity. The background is a soft-minimalist healthcare environment with glass partitions and subtle teal accents. The overall atmosphere is empathetic and professional, fitting a high-end medical dashboard design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC47_3Zv6IPgQFvBvhjHpzy3hjeGv6ZdC-b0X1QDtuUmRPQpG6QGJv1Su54Bejjyd0VDMjMlv6BAjTuUbCyKu01TN58ADeTlbPbyjm-I_wlO_DB4hedi7Qsd_xxJtW8yStaJBC2Z6R4D7vrgwNOQe5QhVk7WXU7MgfS1nCPXiVbi2jKTRKK-uJONU1HuyaSWoyFyrDpExhXmrg5RAhl2gXCi7O8y_y4kpsntlrPACF1PBvhOwozaUsxyTtu88uRE_cwZu7DFR1XTf4"/>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-tertiary flex items-center justify-center text-white border-4 border-white font-bold text-xs">9</div>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-[18px] leading-tight">Sarah Connor</h4>
+<p class="font-caption text-caption text-on-surface-variant">Female, 38 • Last visit: 2 months ago</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="ai-pulse-glow flex items-center gap-2 bg-primary/5 px-3 py-1 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[16px]">psychology</span>
+<span class="font-label-md text-[12px] text-primary">Potential hypertension - Priority 1</span>
+</div>
+</div>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-white border border-outline-variant/30 px-6 py-3 rounded-xl font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all">
+                                Start Consultation
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Patient Item 2 -->
+<div class="flex items-center gap-6 p-4 rounded-2xl hover:bg-surface-container-low transition-colors group">
+<div class="relative">
+<img alt="John Doe" class="w-16 h-16 rounded-2xl object-cover" data-alt="A professional studio portrait of a man in his 50s with grey hair at the temples, wearing a smart casual sweater. He has a calm and friendly expression. The background is a clean, neutral grey with soft studio lighting that creates gentle shadows and highlights. The aesthetic is clean, trustworthy, and modern, reflecting a high-quality patient profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe3CepQHspVNt8KXVkeM6vX0G4qRqjoBv-vo9BJcwT0xtwckc9nO4GrTTXoGEUU-4ccFJ8Ob5DNBb5Zi6ZbuIxLGwfzB1ENHQBfTkpOjMhj3kjAsDits0uXjDdquheu6GSfVIpGQG7rS09FYRIKndYdoi5GspVNTNw-1OG2MyuUx2Mdv6gwSpvXM4XcvWSHOWJ9dqXwa66EduA5TXGLvxB0sH0wiD_mb8GgPxpjbIxBzy_W3Yv_4JODpUJ3ywadaKxi8CAy2c-r-k"/>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container border-4 border-white font-bold text-xs">4</div>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-[18px] leading-tight">John Doe</h4>
+<p class="font-caption text-caption text-on-surface-variant">Male, 54 • Routine Checkup</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">psychology</span>
+<span class="font-label-md text-[12px] text-on-surface-variant">Stable vitals - Optimization candidate</span>
+</div>
+</div>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-white border border-outline-variant/30 px-6 py-3 rounded-xl font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all">
+                                Start Consultation
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Patient Item 3 -->
+<div class="flex items-center gap-6 p-4 rounded-2xl hover:bg-surface-container-low transition-colors group">
+<div class="relative">
+<img alt="Elena Rodriguez" class="w-16 h-16 rounded-2xl object-cover" data-alt="A portrait of a young woman in her late 20s with a pleasant and approachable demeanor. She is photographed in a bright, airy environment with hints of green foliage in the background, suggesting a serene and healthy atmosphere. The lighting is high-key and soft, creating a modern and empathetic visual style for a patient record entry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhyfWmIce2xRyJvdkM1nG4hQVb3D5dbN7SDzjlmeWN7rwRriSfy4leiDR442a6R5aERpwnnkxrcw1_EMfKo_vqDKqDMIz70Y9z_yiMA01MqkH3x9sdWFOfIs4J44498aCnaKj0uEVIh59cPHRWVYaNy3d8qZVtc8uTN9c77aJowTGtwgU-SllIagTHmiNmNCqJnKV_nyPg8He-jaBVu1yeMiz6mFl7gI5LMsAn3TjpaP9vIcpiaKbTafJ0udaaZl-VsbLJboT7V-0"/>
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-white border-4 border-white font-bold text-xs">7</div>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-[18px] leading-tight">Elena Rodriguez</h4>
+<p class="font-caption text-caption text-on-surface-variant">Female, 29 • Acute Migraines</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="ai-pulse-glow flex items-center gap-2 bg-tertiary/5 px-3 py-1 rounded-full border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-[16px]">psychology</span>
+<span class="font-label-md text-[12px] text-tertiary">Clustered symptoms - Urgent evaluation</span>
+</div>
+</div>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-white border border-outline-variant/30 px-6 py-3 rounded-xl font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all">
+                                Start Consultation
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Modules -->
+<div class="xl:col-span-4 space-y-gutter">
+<!-- AI Agenda Mini Calendar -->
+<div class="glass-card rounded-[32px] p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-[20px]">AI Agenda</h3>
+<span class="text-primary font-label-md text-label-md">Today, Oct 14</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="text-center w-12 pt-2">
+<p class="font-label-md text-label-md text-on-surface-variant">09:00</p>
+</div>
+<div class="flex-1 bg-primary/10 border-l-4 border-primary p-3 rounded-r-xl">
+<p class="font-label-md text-label-md font-bold text-primary">Ward Rounds</p>
+<p class="font-caption text-caption text-on-primary-fixed-variant">Cardiology Wing B</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="text-center w-12 pt-2">
+<p class="font-label-md text-label-md text-on-surface-variant">10:30</p>
+</div>
+<div class="flex-1 bg-surface-container-high p-3 rounded-xl border border-dashed border-primary/40 relative">
+<div class="absolute -right-2 -top-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px]">auto_awesome</span>
+                                        AI Optimized
+                                    </div>
+<p class="font-label-md text-label-md font-bold">Consultations</p>
+<p class="font-caption text-caption text-on-surface-variant">12 Slots Reorganized</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="text-center w-12 pt-2">
+<p class="font-label-md text-label-md text-on-surface-variant">13:00</p>
+</div>
+<div class="flex-1 bg-surface-container-low p-3 rounded-xl opacity-60">
+<p class="font-label-md text-label-md font-bold">Lunch Break</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Epidemic Alert Card -->
+<div class="bg-tertiary/5 border border-tertiary/20 rounded-[32px] p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-tertiary animate-pulse">warning</span>
+<h3 class="font-label-md text-label-md font-bold text-tertiary uppercase tracking-wider">Epidemic Alert</h3>
+</div>
+<div class="space-y-4">
+<div>
+<p class="font-headline-sm text-[18px] leading-tight text-on-surface">Symptom Cluster Detected</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Seasonal Flu (Casablanca Region)</p>
+</div>
+<div class="h-24 w-full bg-surface-container-high rounded-xl overflow-hidden relative">
+<!-- Mock Heatmap with CSS patterns -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_40%_50%,_#dc2c4f66_0%,_transparent_50%),radial-gradient(circle_at_70%_30%,_#dc2c4f44_0%,_transparent_40%)]"></div>
+<div class="absolute bottom-2 left-2 bg-white/60 backdrop-blur px-2 py-1 rounded-md">
+<p class="font-caption text-[10px] text-tertiary font-bold">Infection Intensity: High</p>
+</div>
+<img alt="Heatmap placeholder" class="w-full h-full object-cover opacity-30" data-alt="A stylized digital map of a city region with glowing heatmap overlays in varying shades of red and orange, indicating areas of high concentration. The background map is a minimalist, monochromatic blueprint style in dark blues and greys. The overall aesthetic is scientific and clinical, using high-end data visualization techniques to represent geographical health trends." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAd4Hq8m0ZsmRvXk7ttVL5ipPHgUAGy9JMiNsxFaseBU4zUo6FgbGjnnX_dYdsDWp_NEarVo1pSvO0QEjTB9lM8hmQOlGTt8MIQ_QgNmHGxhr53f9GxrefZIQkhTAdHOJ4d8qj0bzQ0PbVpkOWO9R74DJIvszAgnSBk-RCP2yTTiTHXiXtxv0y0_IbEoQwj5souWrY567TNIaeECU0MbqUi4OVygcompEDLSDi9DBfFcozLSDaV20bPmafIxROcZMFLR1Xp2lTpV4"/>
+</div>
+<button class="w-full py-3 bg-tertiary text-white rounded-xl font-label-md text-label-md hover:bg-tertiary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+                                View Protocol
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Pulse Widget (Bottom Highlight) -->
+<section class="max-w-4xl mx-auto">
+<div class="glass-card p-8 rounded-[40px] border-primary/20 ai-pulse-glow flex flex-col md:flex-row items-center gap-8">
+<div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">PulseAI Diagnostic Assistant</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">I've analyzed the last 5 years of Dr. Amine's patient outcomes. Based on current patient queue, I recommend shifting 3 stable chronic consultations to tele-health to prioritize the emergent hypertension clusters detected this morning.</p>
+<div class="mt-4 flex gap-3">
+<button class="px-6 py-2 bg-primary text-white rounded-full font-label-md text-label-md">Apply Re-scheduling</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface rounded-full font-label-md text-label-md">Dismiss</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Nav Bar (Authority Source: Filter Logic) -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-t border-outline-variant/10 px-6 py-3 flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-caption text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-caption text-[10px]">Patients</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-caption text-[10px]">AI</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-caption text-[10px]">Settings</span>
+</button>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-10%] w-[600px] h-[600px] bg-surface-container-high/40 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sehha AI - Connexion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#8e0028",
+                    "on-background": "#1d1b1a",
+                    "background": "#fff8f5",
+                    "outline-variant": "#bec9c6",
+                    "on-surface-variant": "#3e4947",
+                    "text-primary": "#1f1b17",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "surface-container-highest": "#e8e1de",
+                    "on-secondary-fixed-variant": "#3e465b",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#920029",
+                    "surface-container": "#f3ecea",
+                    "on-tertiary-fixed": "#40000d",
+                    "on-primary-container": "#93e4d8",
+                    "surface-dim": "#dfd9d6",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant-1": "#f6ece6",
+                    "outline": "#6e7977",
+                    "text-secondary": "#3d4947",
+                    "ai-gradient-end": "#008378",
+                    "inverse-primary": "#85d5c9",
+                    "inverse-on-surface": "#f6efec",
+                    "on-primary": "#ffffff",
+                    "ai-gradient-start": "#00685f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e8e1de",
+                    "surface-white": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "primary": "#004e47",
+                    "on-surface": "#1d1b1a",
+                    "border-subtle": "#eae1da",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-variant-2": "#f0e6e0",
+                    "error-container": "#ffdad6",
+                    "surface": "#fff8f5",
+                    "primary-fixed-dim": "#85d5c9",
+                    "surface-tint": "#066a61",
+                    "surface-container-high": "#ede7e4",
+                    "secondary-container": "#d7dff9",
+                    "primary-container": "#00685f",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdadb",
+                    "tertiary-container": "#b90538",
+                    "secondary-fixed": "#dae2fc",
+                    "primary-fixed": "#a1f1e5",
+                    "secondary": "#565e74",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#33302e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f9f2ef",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fff8f5",
+                    "on-primary-fixed": "#00201d",
+                    "on-secondary-container": "#5a6278",
+                    "error-red": "#ba1a1a",
+                    "on-tertiary-container": "#ffc7ca"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter-tablet": "20px",
+                    "margin-tablet": "32px",
+                    "gutter-desktop": "24px",
+                    "card-gap": "24px",
+                    "margin-mobile": "20px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px -10px rgba(0, 104, 95, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col font-body-md text-on-background">
+<!-- Header (Suppressed as per task: Login Screen focus) -->
+<header class="fixed top-0 w-full z-50 glass-header shadow-sm flex justify-between items-center px-6 md:px-margin-desktop py-4">
+<div class="text-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+            Sehha AI
+        </div>
+</header>
+<main class="flex-grow flex items-center justify-center px-gutter-mobile pt-24 pb-12 relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-tertiary/5 rounded-full blur-3xl"></div>
+<!-- Illustration -->
+<div class="absolute opacity-[0.03] pointer-events-none select-none">
+<span class="material-symbols-outlined text-[400px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-white rounded-xl md:rounded-lg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] w-full max-w-md p-8 md:p-12 relative z-10 border border-outline-variant/20">
+<div class="text-center mb-10">
+<h1 class="font-headline-md text-headline-md text-primary mb-2">Bienvenue</h1>
+<p class="font-body-md text-text-secondary">Accédez à votre espace santé intelligent</p>
+</div>
+<!-- Role Switcher -->
+<div class="bg-surface-container-low p-1 rounded-2xl flex mb-8">
+<button class="flex-1 py-3 px-4 rounded-xl font-label-md transition-all duration-200 bg-white text-primary shadow-sm" id="patientTab" onclick="toggleRole('patient')">
+                    Patient
+                </button>
+<button class="flex-1 py-3 px-4 rounded-xl font-label-md transition-all duration-200 text-on-surface-variant hover:bg-surface-container-highest/50" id="doctorTab" onclick="toggleRole('doctor')">
+                    Soignant
+                </button>
+</div>
+<form class="space-y-6" onsubmit="return false;">
+<div>
+<label class="block font-label-md text-text-primary mb-2" for="email">Adresse Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-bright border border-border-subtle rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline-variant/80" id="email" placeholder="nom@exemple.com" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label-md text-text-primary" for="password">Mot de passe</label>
+<a class="text-caption font-label-md text-primary hover:underline" href="#">Mot de passe oublié ?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-bright border border-border-subtle rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline-variant/80" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" id="remember" type="checkbox"/>
+<label class="font-label-md text-text-secondary cursor-pointer" for="remember">Se souvenir de moi</label>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-ai-gradient-start to-ai-gradient-end text-white font-headline-sm rounded-full shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+                    Se connecter
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 pt-8 border-t border-outline-variant/30 text-center">
+<p class="font-body-md text-text-secondary mb-4">Vous n'avez pas de compte ?</p>
+<a class="inline-block px-8 py-3 rounded-full border-2 border-primary text-primary font-label-md hover:bg-primary/5 transition-colors" href="#">
+                    Créer un compte
+                </a>
+</div>
+</div>
+<!-- Secondary Deco Illustration -->
+<div class="hidden lg:block absolute right-24 top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none">
+<img class="w-full h-full object-cover rounded-xl opacity-20 mix-blend-multiply" data-alt="A serene medical environment with soft natural lighting coming through large windows. The scene features minimalist medical equipment and clean white surfaces, creating a sense of calm and technological advancement. A warm beige color palette dominates the space, punctuated by subtle teal accents that suggest a modern, high-tech hospital experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxrdCO0QdwZ1JHKzzX2-TAtboHncSi-D5XG18I9XfWYev2i-7kC9Akbbi13dj9Qqc_SbWvl1OSUoLgckkwygraSgekKnCCPIPdN1MQyxkmjcSoZeOcg0JaG_79vBsL-r_wNjQtmkxk4tTqf2BN9tPf4-r60Gdl6pBZXHjZticBrmAFZEcBv5xgqmeWF0uAtQmG-Tz6o5t3aeQWtKczLS0kNB-n27ke-FjCi7gvMn9yqSjuEjVCu23jbCpBdKHm6GNuLEnPCKyymcr1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+</div>
+</main>
+<footer class="py-8 px-6 text-center">
+<p class="text-caption text-outline">© 2024 Sehha AI. Innovation humaine pour votre santé.</p>
+</footer>
+<script>
+        function toggleRole(role) {
+            const patientBtn = document.getElementById('patientTab');
+            const doctorBtn = document.getElementById('doctorTab');
+            const activeClasses = ['bg-white', 'text-primary', 'shadow-sm'];
+            const inactiveClasses = ['text-on-surface-variant', 'hover:bg-surface-container-highest/50'];
+
+            if (role === 'patient') {
+                patientBtn.classList.add(...activeClasses);
+                patientBtn.classList.remove(...inactiveClasses);
+                doctorBtn.classList.remove(...activeClasses);
+                doctorBtn.classList.add(...inactiveClasses);
+            } else {
+                doctorBtn.classList.add(...activeClasses);
+                doctorBtn.classList.remove(...inactiveClasses);
+                patientBtn.classList.remove(...activeClasses);
+                patientBtn.classList.add(...inactiveClasses);
+            }
+        }
+
+        // Simple ripple-like scale effect on input focus
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.classList.add('transition-transform');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>
